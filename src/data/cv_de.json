@@ -79,35 +79,14 @@
             "__html": [
               "Dreyfus Söhne & Cie AG, Banquiers, Basel",
               "",
-              "Schwerpunkte:",
               "- Entwicklung und Wartung von Java-Applikationen mit JavaFX und Swing",
-              "- Arbeit an historisch gewachsenen Legacy-Systemen und umfassenden Refactorings",
-              "- Batch-Verarbeitung und Weiterentwicklung bestehender Verarbeitungsprozesse",
+              "- Refactoring historisch gewachsener Legacy-Systeme und Batch-Prozesse",
               "- Entwicklung von Spring- und Spring-Boot-Anwendungen",
-              "- Spring Integration und IBM MQ im Messaging-Umfeld",
+              "- Spring Integration und IBM MQ im Messaging- und Integrationsumfeld",
               "- H2 Database, SQL und Hibernate 7",
-              "- Automatisierte Tests, ArchUnit, Jenkins und SonarQube",
-              "- Docker für lokale und technische Integrationsszenarien",
+              "- Automatisierte Tests, ArchUnit, Jenkins, SonarQube und Docker",
               "- Arbeit mit Finanznachrichten im SWIFT- und SIX-Umfeld",
-              "",
-              "Architektur und Verantwortung:",
-              "- Übernahme einer Architekt- und Projektleiterrolle in einem Greenfield-Projekt",
-              "- Eigenständige Ausarbeitung der Gesamtarchitektur und Treffen der wesentlichen Architekturentscheidungen",
-              "- Konzeption einer Abstraktionsschicht für ein zunächst noch nicht spezifiziertes Integration-/Security-Layer",
-              "- Erfolgreiche spätere Integration der dafür vorgesehenen externen Komponente ohne grundlegende Anpassungen der bestehenden Applikationsarchitektur",
-              "- Hohe Eigenverantwortung bei technischen Konzeptionen und deren Umsetzung",
-              "",
-              "Engineering Practices:",
-              "- Verpflichtende Merge Requests und Code Reviews",
-              "- Geschützter Main-Branch ohne direkte Commits",
-              "- Automatisierte Build- und Test-Pipelines mit Jenkins",
-              "- Einsatz von ArchUnit zur Überprüfung architektonischer Regeln",
-              "- SonarQube zur Unterstützung der Codequalität",
-              "- Code Coverage von 80 % (Stand 13.02.2026)",
-              "",
-              "Zusätzliches Engagement:",
-              "- Proaktive Unterstützung bei der Organisation von Teamevents, unter anderem Spieleabende und Neujahrsfeiern",
-              "- Regelmässige Präsentationen im monatlichen Entwickler-Get-together"
+              "- Übernahme einer kombinierten Architekt- und Projektleiterrolle in einem Greenfield-Projekt"
             ]
           }
         },
@@ -367,8 +346,7 @@
             "title": "Entwickler-Get-together",
             "__html": [
               "Monatliches Entwickler-Get-together bei Dreyfus",
-              "- Präsentation zu ArchUnit",
-              "- Präsentation zu Lombok – Vor- und Nachteile"
+              "- Präsentationen zu ArchUnit sowie Lombok – Vor- und Nachteile"
             ]
           }
         },
@@ -406,18 +384,10 @@
             "__html": [
               "Neuentwicklung einer zentralen Anwendung für die Ein- und Ausgangskommunikation von Finanznachrichten",
               "Highlights:",
-              "- Eigenständige Ausarbeitung der Gesamtarchitektur",
-              "- Übernahme einer kombinierten Architekt- und Projektleiterrolle",
-              "- Entwicklung einer Spring-Boot-Applikation",
-              "- Verarbeitung eingehender und ausgehender Nachrichten",
-              "- Integration über Spring Integration und IBM MQ",
-              "- Unterstützung verschiedener Nachrichtentypen, unter anderem ISO 20022 und MT",
-              "- Entwurf einer flexiblen Abstraktionsschicht für eine zunächst noch unklare externe Integration",
-              "- Problemlose spätere Integration der vorgesehenen Komponente durch die frühzeitig getroffene Architekturentscheidung",
-              "- Architekturtests mit ArchUnit",
-              "- Automatisierte Tests und Jenkins Build Pipeline",
-              "- 80 % Code Coverage (Stand 13.02.2026)",
-              "- SonarQube und Docker im Entwicklungs- und Integrationsumfeld",
+              "- Selbständiges Design der Gesamtarchitektur und Übernahme der Architekt- und Projektleiterrolle",
+              "- Entwicklung einer Spring-Boot-Applikation mit Spring Integration und IBM MQ zur Verarbeitung verschiedener Nachrichtentypen, unter anderem ISO 20022 und MT",
+              "- Entwurf einer flexiblen Abstraktionsschicht für eine externe Integration",
+              "- Architektur- und automatisierte Tests mit ArchUnit, Jenkins und SonarQube",
               "Rolle: Senior Software Engineer, Architekt und Projektleiter",
               "Technologien: Java, Spring Boot, Spring Integration, IBM MQ, Hibernate 7, H2, Docker, Jenkins, ArchUnit, SonarQube"
             ]
@@ -428,15 +398,12 @@
           "content": {
             "title": "MROS – Dreyfus Söhne & Cie AG",
             "__html": [
-              "Weiterentwicklung und schrittweise Modernisierung einer historisch gewachsenen Legacy-Applikation im Bereich der Geldwäschereimeldungen",
+              "Weiterentwicklung und Modernisierung einer historisch gewachsenen Legacy-Applikation im Bereich der Geldwäschereimeldungen",
               "Highlights:",
-              "- Umfassendes Refactoring einer komplex gewachsenen Legacy-Applikation",
-              "- Absicherung bestehender Funktionalität durch Tests vor und nach Refactoring-Schritten",
-              "- Validierung generierter XML-Dokumente anhand von XSD-Schemas",
-              "- Analyse und Überprüfung bestehender SQL-Abfragen und Datenflüsse",
+              "- Refactoring und Absicherung bestehender Funktionalität durch Tests",
+              "- Validierung generierter XML-Dokumente anhand von XSD-Schemas sowie Analyse bestehender SQL-Abfragen und Datenflüsse",
               "- Weiterentwicklung und Wartung von Batch-Prozessen",
-              "- Analyse und Vereinfachung historisch gewachsener DTO- und Mapping-Strukturen",
-              "- Fehleranalyse und nachhaltige Verbesserung der Wartbarkeit",
+              "- Vereinfachung historisch gewachsener DTO- und Mapping-Strukturen",
               "Rolle: Senior Software Engineer",
               "Technologien: Java, JavaFX, Swing, H2, SQL, Hibernate 7, XML, XSD"
             ]
