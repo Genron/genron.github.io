@@ -1,1 +1,780 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Marco Sanfratello | Fullstack Software Engineer"/><link rel="manifest" href="/manifest.json"/><title>Marco Sanfratello | Fullstack Software Engineer</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous"/><script defer="defer" src="/static/js/main.79eab943.js"></script><link href="/static/css/main.558a6a9c.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Marco Sanfratello — Senior Software Engineer / Fullstack Software Engineer. Java, Spring, React, Software Architecture.">
+  <meta name="theme-color" content="#071526">
+  <title>Marco Sanfratello — Software, die trägt.</title>
+  <style>
+    :root {
+      --bg: #071526;
+      --bg-soft: #0b1e33;
+      --panel: rgba(15, 39, 65, 0.68);
+      --panel-solid: #0e2945;
+      --text: #eef6ff;
+      --muted: #a9bfd4;
+      --line: rgba(167, 204, 237, 0.16);
+      --blue: #4ca2ff;
+      --blue-strong: #1675e8;
+      --yellow: #ffd44d;
+      --yellow-soft: rgba(255, 212, 77, 0.13);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.26);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 85% 10%, rgba(30, 119, 232, 0.14), transparent 28rem),
+        radial-gradient(circle at 8% 40%, rgba(255, 212, 77, 0.07), transparent 22rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { max-width: 100%; display: block; }
+    ::selection { background: rgba(76, 162, 255, 0.3); color: white; }
+
+    .background-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.34;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+    }
+
+    .orb {
+      position: fixed;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      filter: blur(18px);
+      opacity: 0.16;
+      pointer-events: none;
+      z-index: -1;
+      background: radial-gradient(circle, var(--blue), transparent 68%);
+      transform: translate3d(var(--mx, 0), var(--my, 0), 0);
+      transition: transform 0.25s ease-out;
+    }
+
+    .shell { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 21, 38, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-inner {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    .brand span { color: var(--yellow); }
+
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-links a,
+    .lang-toggle {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .lang-toggle:hover,
+    .nav-links a.is-active { color: var(--text); background: rgba(255,255,255,0.06); }
+    .lang-toggle strong { color: var(--yellow); }
+
+    main { padding-bottom: 120px; }
+
+    .hero {
+      min-height: calc(100svh - 72px);
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      align-items: center;
+      gap: 72px;
+      padding: 70px 0 50px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--yellow);
+      margin-bottom: 18px;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--yellow);
+      border-radius: 999px;
+      box-shadow: 0 0 18px rgba(255,212,77,0.7);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 920px;
+      font-size: clamp(3.5rem, 9vw, 7.7rem);
+      line-height: 0.9;
+      letter-spacing: -0.065em;
+      font-weight: 900;
+    }
+
+    .hero .accent { color: var(--blue); }
+    .hero-role {
+      margin: 26px 0 0;
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      color: #d8e8f8;
+      max-width: 720px;
+    }
+
+    .hero-copy {
+      margin-top: 14px;
+      max-width: 690px;
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      gap: 9px;
+      padding: 0 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { color: #051321; background: var(--yellow); box-shadow: 0 10px 30px rgba(255,212,77,0.16); }
+    .btn-primary:hover { box-shadow: 0 16px 40px rgba(255,212,77,0.22); }
+    .btn-secondary { color: var(--text); background: rgba(255,255,255,0.04); border-color: var(--line); }
+    .btn-secondary:hover { border-color: rgba(76,162,255,0.46); background: rgba(76,162,255,0.08); }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #cce0f1;
+      font-size: 0.9rem;
+      margin-top: 18px;
+    }
+    .availability::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #60db85;
+      box-shadow: 0 0 0 6px rgba(96,219,133,0.09);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse { 0%,100% { transform: scale(0.9); opacity: 0.7; } 50% { transform: scale(1.1); opacity: 1; } }
+
+    .portrait-wrap { position: relative; justify-self: end; width: min(100%, 360px); }
+    .portrait-ring {
+      position: absolute;
+      inset: -16px;
+      border: 1px solid rgba(76,162,255,0.26);
+      border-radius: 50%;
+      transform: rotate(-9deg);
+    }
+    .portrait-ring::after {
+      content: "";
+      position: absolute;
+      width: 14px; height: 14px;
+      background: var(--yellow);
+      border-radius: 50%;
+      right: 18%; top: 8%;
+      box-shadow: 0 0 28px rgba(255,212,77,0.85);
+    }
+
+    .portrait {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+      background: #dbe8f4;
+      transform: none;
+    }
+
+    .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; transform: scale(1.08); }
+
+    .stat-card {
+      position: absolute;
+      bottom: -14px;
+      left: -40px;
+      padding: 16px 18px;
+      min-width: 190px;
+      background: rgba(6, 18, 32, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.28);
+      backdrop-filter: blur(16px);
+    }
+    .stat-number { font-size: 1.35rem; font-weight: 900; color: var(--yellow); }
+    .stat-label { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+
+    .section { padding: 64px 0; scroll-margin-top: 92px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+    .section-index { color: var(--yellow); font-weight: 900; letter-spacing: 0.12em; font-size: 0.78rem; text-transform: uppercase; }
+    h2 { margin: 7px 0 0; font-size: clamp(2.1rem, 4vw, 3.6rem); letter-spacing: -0.045em; line-height: 1; }
+    .section-intro { margin: 0; max-width: 570px; color: var(--muted); font-size: 0.98rem; }
+
+    .glass {
+      background: linear-gradient(145deg, rgba(18, 48, 78, 0.72), rgba(10, 29, 50, 0.68));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .profile-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 18px; }
+    .profile-card { padding: 30px; }
+    .profile-card p { margin: 0; color: #d6e5f3; font-size: 1.08rem; }
+    .profile-card p + p { margin-top: 12px; }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; overflow: hidden; border-radius: 18px; background: var(--line); }
+    .meta-item { padding: 20px; background: rgba(7, 21, 38, 0.72); }
+    .meta-label { color: #7f9bb5; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .meta-value { margin-top: 5px; font-weight: 700; }
+
+    .timeline { position: relative; display: grid; gap: 14px; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 126px;
+      top: 18px;
+      bottom: 18px;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(76,162,255,0.45), transparent);
+    }
+
+    .experience-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 98px 1fr;
+      gap: 28px;
+      padding: 26px 28px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .experience-card:hover { transform: translateX(6px); border-color: rgba(76,162,255,0.28); background: linear-gradient(145deg, rgba(22,58,94,0.82), rgba(10,29,50,0.7)); }
+    .experience-card::after { content: ""; position: absolute; width: 190px; height: 190px; right: -80px; top: -90px; background: radial-gradient(circle, rgba(76,162,255,0.12), transparent 68%); }
+    .time { color: var(--yellow); font-size: 0.82rem; font-weight: 800; line-height: 1.35; padding-top: 3px; }
+    .role { font-size: 1.25rem; font-weight: 900; letter-spacing: -0.025em; }
+    .company { color: #a8c4dd; margin-top: 2px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .chip { padding: 5px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.04); color: #c9d9e8; font-size: 0.78rem; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .skill-card { padding: 22px; min-height: 150px; transition: transform 0.22s ease, border-color 0.22s ease; }
+    .skill-card:hover { transform: translateY(-4px); border-color: rgba(255,212,77,0.26); }
+    .skill-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.11em; color: var(--yellow); font-weight: 900; }
+    .skill-content { margin-top: 10px; color: #d7e5f1; font-weight: 700; line-height: 1.65; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .project-card { position: relative; display: flex; flex-direction: column; min-height: 270px; padding: 24px; overflow: hidden; }
+    .project-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(76,162,255,0.08), transparent 42%); pointer-events: none; }
+    .project-year { color: var(--yellow); font-weight: 800; font-size: 0.8rem; }
+    .project-title { margin-top: 8px; font-size: 1.2rem; font-weight: 900; letter-spacing: -0.025em; }
+    .project-meta { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
+    .project-link { margin-top: auto; padding-top: 22px; color: var(--blue); font-weight: 800; text-decoration: none; display: inline-flex; width: fit-content; gap: 7px; transition: gap 0.2s ease, color 0.2s ease; }
+    .project-link:hover { color: #8bc4ff; gap: 11px; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .compact-card { padding: 24px; }
+    .mini-list { display: grid; gap: 14px; }
+    .mini-row { display: grid; grid-template-columns: 74px 1fr; gap: 16px; }
+    .mini-year { color: var(--yellow); font-weight: 800; font-size: 0.82rem; }
+    .mini-title { font-weight: 850; }
+    .mini-copy { color: var(--muted); font-size: 0.9rem; margin-top: 3px; }
+
+    .footer-cta { padding: 58px 0 20px; }
+    .footer-box { position: relative; overflow: hidden; padding: 36px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .footer-box::after { content: ""; position: absolute; width: 280px; height: 280px; right: -80px; top: -160px; border-radius: 50%; background: radial-gradient(circle, rgba(255,212,77,0.22), transparent 68%); pointer-events: none; }
+    .footer-box h2 { max-width: 650px; }
+    .footer-box p { color: var(--muted); margin: 10px 0 0; max-width: 620px; }
+
+    footer { padding: 30px 0 54px; color: #7891a9; font-size: 0.85rem; display: flex; justify-content: space-between; gap: 18px; }
+    footer a { color: #9db7cf; text-decoration: none; }
+    footer a:hover { color: white; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+
+    .hero .reveal { opacity: 1; transform: none; animation: enter 0.75s cubic-bezier(.2,.9,.2,1) both; }
+    .hero .delay-1 { animation-delay: 0.12s; }
+    .hero .delay-2 { animation-delay: 0.2s; }
+    .hero .delay-3 { animation-delay: 0.28s; }
+    @keyframes enter { from { opacity: 0; transform: translateY(22px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; gap: 42px; min-height: auto; padding-top: 64px; }
+      .portrait-wrap { justify-self: start; width: min(78vw, 330px); margin-left: 28px; }
+      .profile-grid, .two-col { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 760px) {
+      .shell, .nav-inner { width: min(var(--max), calc(100% - 22px)); }
+      .nav-inner { min-height: 64px; align-items: center; padding: 10px 0; }
+      .nav-links { gap: 0; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; max-width: calc(100vw - 150px); scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a, .lang-toggle { white-space: nowrap; }
+      h1 { font-size: clamp(3.3rem, 16vw, 6rem); }
+      .hero-role { font-size: 1.08rem; }
+      .hero-copy { font-size: 0.98rem; }
+      .section { padding: 48px 0; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 12px; }
+      .timeline::before { display: none; }
+      .experience-card { grid-template-columns: 1fr; gap: 9px; padding: 22px; }
+      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+      .stat-card { left: -8px; }
+      .footer-box { display: block; padding: 26px; }
+      .footer-box .cta-row { margin-top: 20px; }
+      footer { display: block; }
+      footer > * + * { margin-top: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media print {
+      :root { --text: #17283a; --muted: #4f6478; --line: #dbe5ed; }
+      body { background: white; color: #17283a; }
+      .background-grid, .orb, nav, .cta-row, .availability, .portrait-ring, .stat-card { display: none !important; }
+      main { padding-bottom: 0; }
+      .shell { width: 100%; }
+      .hero { min-height: auto; grid-template-columns: 1fr; padding: 30px 0; }
+      .portrait-wrap { display: none; }
+      .glass { box-shadow: none; background: white; border-color: #dbe5ed; }
+      .section { padding: 24px 0; break-inside: avoid; }
+      .experience-card, .project-card, .skill-card { break-inside: avoid; }
+      a { text-decoration: none; }
+      footer { color: #6c7d8c; }
+      .hero .reveal, .reveal { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-grid" aria-hidden="true"></div>
+  <div class="orb" aria-hidden="true"></div>
+
+  <nav aria-label="Hauptnavigation">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Startseite">Marco <span>Sanfratello</span></a>
+      <div class="nav-links">
+        <a href="#experience" data-i18n="navExperience">Erfahrung</a>
+        <a href="#skills" data-i18n="navSkills">Stack</a>
+        <a href="#projects" data-i18n="navProjects">Projekte</a>
+        <a href="#contact" data-i18n="navContact">Kontakt</a>
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Sprache wechseln"><strong>DE</strong> / EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <div class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="kicker reveal" data-i18n="kicker">Senior Software Engineer</div>
+          <h1 id="hero-title" class="reveal delay-1">
+            <span data-i18n="heroTitleMain">Software,</span><br>
+            <span class="accent" data-i18n="heroTitleAccent">die trägt.</span>
+          </h1>
+          <p class="hero-role reveal delay-2" data-i18n="heroRole">Java · Spring · React · Software Architecture</p>
+          <p class="hero-copy reveal delay-2" data-i18n="heroCopy">Ich entwickle und modernisiere anspruchsvolle Systeme – von gewachsenen Legacy-Applikationen bis zu neuen Lösungen mit eigener Architektur.</p>
+          <div class="cta-row reveal delay-3">
+            <a class="btn btn-primary" href="#experience"><span data-i18n="ctaExperience">Beruflicher Weg</span> ↘</a>
+            <button class="btn btn-secondary" id="printCv" type="button"><span data-i18n="ctaPdf">CV als PDF</span> ↓</button>
+            <a class="btn btn-secondary" href="https://github.com/Genron" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+          <div class="availability reveal delay-3" data-i18n="availability">Seit 2025 Senior Software Engineer bei Dreyfus Söhne &amp; Cie AG, Basel</div>
+        </div>
+
+        <div class="portrait-wrap reveal delay-2">
+          <div class="portrait-ring" aria-hidden="true"></div>
+          <figure class="portrait">
+            <img src="https://raw.githubusercontent.com/Genron/genron.github.io/main/src/data/me.jpg" alt="Portrait von Marco Sanfratello" referrerpolicy="no-referrer">
+          </figure>
+          <div class="stat-card" aria-label="Kurzprofil">
+            <div class="stat-number">10+ Jahre</div>
+            <div class="stat-label" data-i18n="statLabel">Informatik, Entwicklung &amp; Engineering</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-index">01 / 06</div>
+            <h2 id="about-title" data-i18n="aboutTitle">Klar denken. Sauber bauen.</h2>
+          </div>
+          <p class="section-intro" data-i18n="aboutIntro">Technische Tiefe mit Blick auf Wartbarkeit, Testbarkeit und verständliche Systeme.</p>
+        </div>
+        <div class="profile-grid">
+          <article class="glass profile-card reveal delay-1">
+            <p data-i18n="profile1">Mein Fokus liegt auf komplexen Softwareaufgaben, bei denen Architektur, Qualität und langfristige Wartbarkeit zusammenspielen.</p>
+            <p data-i18n="profile2">Besonders spannend finde ich die Verbindung aus Modernisierung historisch gewachsener Systeme und dem eigenständigen Aufbau neuer Lösungen.</p>
+          </article>
+          <aside class="meta-grid glass reveal delay-2" aria-label="Persönliche Daten">
+            <div class="meta-item"><div class="meta-label" data-i18n="metaNationality">Nationalität</div><div class="meta-value" data-i18n="nationality">Schweizer</div></div>
+            <div class="meta-item"><div class="meta-label" data-i18n="metaLanguages">Sprachen</div><div class="meta-value">DE · EN · JP A1 · IT A1</div></div>
+            <div class="meta-item"><div class="meta-label" data-i18n="metaEducation">Ausbildung</div><div class="meta-value">BSc Informatik</div></div>
+            <div class="meta-item"><div class="meta-label" data-i18n="metaFocus">Fokus</div><div class="meta-value">Architecture · Quality</div></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-index">02 / 06</div>
+            <h2 id="experience-title" data-i18n="experienceTitle">Erfahrung</h2>
+          </div>
+          <p class="section-intro" data-i18n="experienceIntro">Die letzten Jahre: Banking, Digitalisierung, Legacy-Modernisierung und Frontend-Architektur.</p>
+        </div>
+        <div class="timeline">
+          <article class="experience-card glass reveal">
+            <div class="time">2025 — heute</div>
+            <div>
+              <div class="role">Senior Software Engineer</div>
+              <div class="company">Dreyfus Söhne &amp; Cie AG · Basel</div>
+              <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">IBM MQ</span><span class="chip">Docker</span><span class="chip">ArchUnit</span></div>
+            </div>
+          </article>
+          <article class="experience-card glass reveal delay-1">
+            <div class="time">2023 — 2024</div>
+            <div>
+              <div class="role">Fullstack Software Engineer</div>
+              <div class="company">Dreyfus Söhne &amp; Cie AG · Basel</div>
+              <div class="chips"><span class="chip">JavaFX</span><span class="chip">Swing</span><span class="chip">DB2</span><span class="chip">Batch Jobs</span></div>
+            </div>
+          </article>
+          <article class="experience-card glass reveal delay-2">
+            <div class="time">2021 — 2023</div>
+            <div>
+              <div class="role">Lead Frontend Engineer</div>
+              <div class="company">ePlanung · Kanton Aargau</div>
+              <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Java</span><span class="chip">MongoDB</span></div>
+            </div>
+          </article>
+          <article class="experience-card glass reveal delay-3">
+            <div class="time">2023</div>
+            <div>
+              <div class="role">Backend Engineer</div>
+              <div class="company">eMWA · Kanton Aargau</div>
+              <div class="chips"><span class="chip">Spring Boot</span><span class="chip">PostgreSQL</span><span class="chip">React</span><span class="chip">Docker</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-index">03 / 06</div>
+            <h2 id="skills-title" data-i18n="skillsTitle">Tech Stack</h2>
+          </div>
+          <p class="section-intro" data-i18n="skillsIntro">Ein kompakter Blick auf Technologien, die im CV aktuell den Schwerpunkt bilden.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card glass reveal"><div class="skill-title">Backend</div><div class="skill-content">Java · Spring · Spring Boot · Spring Integration · Hibernate 7 · Node.js</div></article>
+          <article class="skill-card glass reveal delay-1"><div class="skill-title">Frontend</div><div class="skill-content">React · TypeScript · Angular · Vue.js · HTML · CSS / SCSS</div></article>
+          <article class="skill-card glass reveal delay-2"><div class="skill-title">Data &amp; Integration</div><div class="skill-content">PostgreSQL · MongoDB · IBM DB2 · H2 · IBM MQ · SQL</div></article>
+          <article class="skill-card glass reveal delay-3"><div class="skill-title">Quality &amp; Delivery</div><div class="skill-content">JUnit · Mockito · ArchUnit · Jenkins · Docker · SonarQube · Maven · Git</div></article>
+        </div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-index">04 / 06</div>
+            <h2 id="projects-title" data-i18n="projectsTitle">Ausgewählte Projekte</h2>
+          </div>
+          <p class="section-intro" data-i18n="projectsIntro">Wenige Beispiele, die Architektur, Open Source und anspruchsvolle Anwendungsentwicklung zeigen.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card glass reveal">
+            <div class="project-year">2025 — heute</div>
+            <div class="project-title">Financial Messaging Interface</div>
+            <div class="project-meta" data-i18n="projectFmi">Zentrale Anwendung für Ein- und Ausgangskommunikation von Finanznachrichten. Architektur- und Projektleitungsverantwortung.</div>
+          </article>
+          <article class="project-card glass reveal delay-1">
+            <div class="project-year">2021 — 2023</div>
+            <div class="project-title">ePlanung</div>
+            <div class="project-meta" data-i18n="projectEplanung">Digitalisierung des Baugesuchsprozesses im Kanton Aargau. Frontend-Architektur in einem 2er-Team.</div>
+          </article>
+          <article class="project-card glass reveal">
+            <div class="project-year">2018</div>
+            <div class="project-title">WorkbenchFX</div>
+            <div class="project-meta" data-i18n="projectWorkbench">Bachelorarbeit: Open-Source-RCP-Framework für modulare JavaFX-Applikationen.</div>
+            <a class="project-link" href="https://github.com/dlsc-software-consulting-gmbh/WorkbenchFX" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </article>
+          <article class="project-card glass reveal delay-1">
+            <div class="project-year">2017 — 2018</div>
+            <div class="project-title">PreferencesFX</div>
+            <div class="project-meta" data-i18n="projectPreferences">Open-Source-JavaFX-Library für Settings-Dialoge.</div>
+            <a class="project-link" href="https://github.com/dlsc-software-consulting-gmbh/PreferencesFX" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </article>
+          <article class="project-card glass reveal delay-2">
+            <div class="project-year">2019 — 2020</div>
+            <div class="project-title">Covalo – Clariant</div>
+            <div class="project-meta" data-i18n="projectCovalo">Neuentwicklung einer webbasierten Applikation im Team. React, Spring Boot, TypeScript, Docker und Elasticsearch.</div>
+          </article>
+          <article class="project-card glass reveal delay-3">
+            <div class="project-year">Open Source</div>
+            <div class="project-title">GitHub / Genron</div>
+            <div class="project-meta" data-i18n="projectGithub">Projekte und öffentlicher Code an einem Ort.</div>
+            <a class="project-link" href="https://github.com/Genron" target="_blank" rel="noopener noreferrer">github.com/Genron ↗</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="education" aria-labelledby="education-title">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-index">05 / 06</div>
+            <h2 id="education-title" data-i18n="educationTitle">Weiterbildung &amp; Austausch</h2>
+          </div>
+          <p class="section-intro" data-i18n="educationIntro">Architektur, Banking, Community und bewusster Umgang mit neuen Technologien.</p>
+        </div>
+        <div class="two-col">
+          <article class="compact-card glass reveal">
+            <div class="mini-list">
+              <div class="mini-row"><div class="mini-year">2026</div><div><div class="mini-title">Banking &amp; Finance Essentials (BFE)</div><div class="mini-copy">CYP · Prüfung bestanden · Note 5.0 / 80 %</div></div></div>
+              <div class="mini-row"><div class="mini-year">2024</div><div><div class="mini-title" data-i18n="eduArchitecture">Softwarearchitektur im Fokus</div><div class="mini-copy">Layered · Onion · Hexagonal · ArchUnit</div></div></div>
+              <div class="mini-row"><div class="mini-year">2023</div><div><div class="mini-title">Software Architecture (CPSAF iSAQB®)</div><div class="mini-copy" data-i18n="eduPending">Workshop · Zertifikat ausstehend</div></div></div>
+            </div>
+          </article>
+          <article class="compact-card glass reveal delay-1">
+            <div class="mini-list">
+              <div class="mini-row"><div class="mini-year">2025+</div><div><div class="mini-title" data-i18n="talksDeveloper">Developer Get-together</div><div class="mini-copy" data-i18n="talksDeveloperCopy">Monatlicher technischer Austausch bei Dreyfus · ArchUnit · Lombok</div></div></div>
+              <div class="mini-row"><div class="mini-year">2026</div><div><div class="mini-title">Devoxx</div><div class="mini-copy">Belgien · Oslo · Workshop „Vibe Coding with AI“</div></div></div>
+              <div class="mini-row"><div class="mini-year">2018+</div><div><div class="mini-title">FHNW / JavaFX Days</div><div class="mini-copy" data-i18n="talksJavafx">Gastvorträge und Präsentationen zu WorkbenchFX und PreferencesFX</div></div></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="footer-cta" id="contact" aria-labelledby="contact-title">
+        <div class="footer-box glass reveal">
+          <div>
+            <div class="section-index">06 / 06</div>
+            <h2 id="contact-title" data-i18n="contactTitle">Lass uns über Software sprechen.</h2>
+            <p data-i18n="contactCopy">Für den direkten Austausch steht mein öffentliches GitHub-Profil zur Verfügung. Der vollständige CV lässt sich direkt über diese Seite als PDF speichern.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/Genron" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <button class="btn btn-secondary" id="printCv2" type="button"><span data-i18n="ctaPdf">CV als PDF</span> ↓</button>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div>© <span id="year"></span> Marco Sanfratello</div>
+        <div><a href="#top" data-i18n="backTop">Nach oben ↑</a></div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const translations = {
+      de: {
+        navExperience: "Erfahrung", navSkills: "Stack", navProjects: "Projekte", navContact: "Kontakt",
+        kicker: "Senior Software Engineer",
+        heroTitleMain: "Software,",
+        heroTitleAccent: "die trägt.",
+        heroRole: "Java · Spring · React · Software Architecture",
+        heroCopy: "Ich entwickle und modernisiere anspruchsvolle Systeme – von gewachsenen Legacy-Applikationen bis zu neuen Lösungen mit eigener Architektur.",
+        ctaExperience: "Beruflicher Weg", ctaPdf: "CV als PDF",
+        availability: "Seit 2025 Senior Software Engineer bei Dreyfus Söhne & Cie AG, Basel",
+        statLabel: "Informatik, Entwicklung & Engineering",
+        aboutTitle: "Klar denken. Sauber bauen.",
+        aboutIntro: "Technische Tiefe mit Blick auf Wartbarkeit, Testbarkeit und verständliche Systeme.",
+        profile1: "Mein Fokus liegt auf komplexen Softwareaufgaben, bei denen Architektur, Qualität und langfristige Wartbarkeit zusammenspielen.",
+        profile2: "Besonders spannend finde ich die Verbindung aus Modernisierung historisch gewachsener Systeme und dem eigenständigen Aufbau neuer Lösungen.",
+        metaNationality: "Nationalität", nationality: "Schweizer", metaLanguages: "Sprachen", metaEducation: "Ausbildung", metaFocus: "Fokus",
+        experienceTitle: "Erfahrung",
+        experienceIntro: "Die letzten Jahre: Banking, Digitalisierung, Legacy-Modernisierung und Frontend-Architektur.",
+        skillsTitle: "Tech Stack",
+        skillsIntro: "Ein kompakter Blick auf Technologien, die im CV aktuell den Schwerpunkt bilden.",
+        projectsTitle: "Ausgewählte Projekte",
+        projectsIntro: "Wenige Beispiele, die Architektur, Open Source und anspruchsvolle Anwendungsentwicklung zeigen.",
+        projectFmi: "Zentrale Anwendung für Ein- und Ausgangskommunikation von Finanznachrichten. Architektur- und Projektleitungsverantwortung.",
+        projectEplanung: "Digitalisierung des Baugesuchsprozesses im Kanton Aargau. Frontend-Architektur in einem 2er-Team.",
+        projectWorkbench: "Bachelorarbeit: Open-Source-RCP-Framework für modulare JavaFX-Applikationen.",
+        projectPreferences: "Open-Source-JavaFX-Library für Settings-Dialoge.",
+        projectGithub: "Projekte und öffentlicher Code an einem Ort.",
+        projectCovalo: "Neuentwicklung einer webbasierten Applikation im Team. React, Spring Boot, TypeScript, Docker und Elasticsearch.",
+        educationTitle: "Weiterbildung & Austausch",
+        educationIntro: "Architektur, Banking, Community und bewusster Umgang mit neuen Technologien.",
+        eduArchitecture: "Softwarearchitektur im Fokus", eduPending: "Workshop · Zertifikat ausstehend",
+        talksDeveloper: "Developer Get-together", talksDeveloperCopy: "Monatlicher technischer Austausch bei Dreyfus · ArchUnit · Lombok",
+        talksJavafx: "Gastvorträge und Präsentationen zu WorkbenchFX und PreferencesFX",
+        contactTitle: "Lass uns über Software sprechen.",
+        contactCopy: "Für den direkten Austausch steht mein öffentliches GitHub-Profil zur Verfügung. Der vollständige CV lässt sich direkt über diese Seite als PDF speichern.",
+        backTop: "Nach oben ↑"
+      },
+      en: {
+        navExperience: "Experience", navSkills: "Stack", navProjects: "Projects", navContact: "Contact",
+        kicker: "Senior Software Engineer",
+        heroTitleMain: "Software",
+        heroTitleAccent: "that lasts.",
+        heroRole: "Java · Spring · React · Software Architecture",
+        heroCopy: "I build and modernize demanding systems — from historically grown legacy applications to new solutions with their own architecture.",
+        ctaExperience: "Career path", ctaPdf: "CV as PDF",
+        availability: "Senior Software Engineer at Dreyfus Söhne & Cie AG, Basel since 2025",
+        statLabel: "Computer Science, Development & Engineering",
+        aboutTitle: "Think clearly. Build cleanly.",
+        aboutIntro: "Technical depth with a focus on maintainability, testability and understandable systems.",
+        profile1: "My focus is on complex software work where architecture, quality and long-term maintainability meet.",
+        profile2: "I particularly enjoy combining the modernization of historically grown systems with the independent design of new solutions.",
+        metaNationality: "Nationality", nationality: "Swiss", metaLanguages: "Languages", metaEducation: "Education", metaFocus: "Focus",
+        experienceTitle: "Experience",
+        experienceIntro: "Recent years: banking, digitalization, legacy modernization and frontend architecture.",
+        skillsTitle: "Tech Stack",
+        skillsIntro: "A compact view of the technologies that currently define my CV.",
+        projectsTitle: "Selected Projects",
+        projectsIntro: "A few examples that highlight architecture, open source and demanding application development.",
+        projectFmi: "Central application for incoming and outgoing financial messages. Architecture and project leadership responsibility.",
+        projectEplanung: "Digitization of the building application process in the Canton of Aargau. Frontend architecture in a two-person team.",
+        projectWorkbench: "Bachelor thesis: open-source RCP framework for modular JavaFX applications.",
+        projectPreferences: "Open-source JavaFX library for settings dialogs.",
+        projectGithub: "Projects and public code in one place.",
+        projectCovalo: "Development of a web application as part of a team. React, Spring Boot, TypeScript, Docker and Elasticsearch.",
+        educationTitle: "Learning & Knowledge Sharing",
+        educationIntro: "Architecture, banking, community and deliberate use of new technology.",
+        eduArchitecture: "Software Architecture in Focus", eduPending: "Workshop · certificate pending",
+        talksDeveloper: "Developer Get-together", talksDeveloperCopy: "Monthly technical exchange at Dreyfus · ArchUnit · Lombok",
+        talksJavafx: "Guest lectures and presentations on WorkbenchFX and PreferencesFX",
+        contactTitle: "Let’s talk software.",
+        contactCopy: "For direct exchange, my public GitHub profile is the best contact point. The full CV can be saved as a PDF directly from this page.",
+        backTop: "Back to top ↑"
+      }
+    };
+
+    let language = (navigator.language || "de").toLowerCase().startsWith("de") ? "de" : "en";
+
+    function applyLanguage() {
+      document.documentElement.lang = language;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (translations[language][key]) el.innerHTML = translations[language][key];
+      });
+      document.getElementById("langToggle").innerHTML = language === "de" ? "<strong>DE</strong> / EN" : "DE / <strong>EN</strong>";
+      document.title = language === "de"
+        ? "Marco Sanfratello — Software, die trägt."
+        : "Marco Sanfratello — Software that lasts.";
+    }
+
+    function toggleLanguage() {
+      language = language === "de" ? "en" : "de";
+      applyLanguage();
+      try { localStorage.setItem("cv-language", language); } catch (_) {}
+    }
+
+    try {
+      const saved = localStorage.getItem("cv-language");
+      if (saved === "de" || saved === "en") language = saved;
+    } catch (_) {}
+
+    document.getElementById("langToggle").addEventListener("click", toggleLanguage);
+
+    const print = () => window.print();
+    document.getElementById("printCv").addEventListener("click", print);
+    document.getElementById("printCv2").addEventListener("click", print);
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const orb = document.querySelector(".orb");
+    window.addEventListener("pointermove", (event) => {
+      const x = (event.clientX / window.innerWidth - 0.5) * 80;
+      const y = (event.clientY / window.innerHeight - 0.5) * 60;
+      orb.style.setProperty("--mx", `${x}px`);
+      orb.style.setProperty("--my", `${y}px`);
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    document.querySelectorAll(".reveal:not(.hero .reveal)").forEach((el) => observer.observe(el));
+
+    const sections = [...document.querySelectorAll("main .section")];
+    const links = [...document.querySelectorAll("nav a[href^=\"#\"]")];
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        links.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`));
+      });
+    }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+    sections.forEach((section) => sectionObserver.observe(section));
+
+    applyLanguage();
+  </script>
+</body>
+</html>
