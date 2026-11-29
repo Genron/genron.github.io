@@ -1,7 +1,12 @@
 import React from 'react';
 import {fireEvent, render, screen, waitFor} from '@testing-library/react';
 import App from './App';
+import {downloadDossier} from './services/dossier';
 import {downloadCV} from './services/utis';
+
+jest.mock('./services/dossier', () => ({
+  downloadDossier: jest.fn().mockResolvedValue(undefined),
+}));
 
 jest.mock('./services/utis', () => ({
   downloadCV: jest.fn().mockResolvedValue(undefined),
@@ -10,7 +15,7 @@ jest.mock('./services/utis', () => ({
 test.each([
   ['', 'en', 'Application dossier (ZIP)', 'CV English (PDF)', 'Career History', 'Selected Training'],
   ['?l=de', 'de', 'Bewerbungsdossier (ZIP)', 'CV Deutsch (PDF)', 'Beruflicher Werdegang', 'Ausgewählte Weiterbildungen'],
-])('offers the active-language CV download at /%s', async (
+])('offers the active-language CV and bilingual dossier downloads at /%s', async (
   query, language, dossierLabel, cvLabel, careerTitle, trainingTitle,
 ) => {
   window.history.replaceState(null, '', `/${query}`);
@@ -27,7 +32,7 @@ test.each([
   expect(screen.getAllByRole('button')).toHaveLength(2);
   expect(dossier).toHaveAccessibleName(dossierLabel);
   expect(dossier).toHaveClass('portfolio-download-primary');
-  expect(dossier).toBeDisabled();
+  expect(dossier).toBeEnabled();
   expect(cv).toHaveAccessibleName(cvLabel);
   expect(cv).toBeEnabled();
   fireEvent.click(cv);
@@ -39,4 +44,7 @@ test.each([
     language,
   );
   await waitFor(() => expect(cv).toBeEnabled());
+  fireEvent.click(dossier);
+  expect(downloadDossier).toHaveBeenLastCalledWith();
+  await waitFor(() => expect(dossier).toBeEnabled());
 });

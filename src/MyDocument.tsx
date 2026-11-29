@@ -108,7 +108,7 @@ export function MyDocument({avatar, cv, language}: DocumentProps) {
             )}
             {architecture && (
               <Entry title={architecture.content.portfolio?.title} period={architecture.title}
-                     summary={copy.architecture}/>
+                     summary={architecture.content.portfolio?.summary}/>
             )}
           </Section>
           {workbench && (

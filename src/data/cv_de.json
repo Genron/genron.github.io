@@ -116,7 +116,8 @@
           "content": {
             "title": "Bachelorstudium Informatik",
             "__html": [
-              "Bachelor of Science in Informatik mit Spezialisierung in Design und Management (iCompetence) an der FHNW – Hochschule für angewandte Wissenschaften, Windisch, Schweiz"
+              "Bachelor of Science in Informatik mit Spezialisierung in Design und Management (iCompetence) an der FHNW – Hochschule für angewandte Wissenschaften, Windisch, Schweiz",
+              "Zusatznachweis International Track in Computer Science für mehr als 60 auf Englisch absolvierte Credits"
             ]
           }
         },
@@ -267,14 +268,13 @@
         {
           "title": "2026",
           "content": {
-            "title": "Banking & Finance Essentials (BFE) – CYP",
+            "title": "Banking & Finance Essentials, Basic Module – CYP",
             "portfolio": {
               "title": "Banking & Finance Essentials · CYP",
-              "summary": "Prüfung bestanden."
+              "summary": "Prüfung des Basic Module bestanden."
             },
             "__html": [
-              "- Prüfung am 13.02.2026 bestanden",
-              "- Note: 5.0 / 80 %"
+              "Prüfung des Basic Module am 13.02.2026 bestanden."
             ]
           }
         },
@@ -293,13 +293,13 @@
         {
           "title": "2023",
           "content": {
-            "title": "Software Architektur (CPSAF iSAQB®)",
+            "title": "iSAQB® Certified Professional for Software Architecture – Foundation Level (CPSA-F)",
             "portfolio": {
-              "title": "Softwarearchitektur · iSAQB® Foundation Level",
-              "summary": "Workshop zur Softwarearchitektur."
+              "title": "Softwarearchitektur · iSAQB® CPSA-F",
+              "summary": "Foundation-Level-Zertifizierung erworben (Certible)."
             },
             "__html": [
-              "Workshop, Certified Professional for Software Architecture Foundation Level"
+              "Foundation-Level-Zertifizierung erworben. Zertifizierungsstelle: Certible."
             ]
           }
         },

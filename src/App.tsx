@@ -6,6 +6,7 @@ import portrait from './data/me.jpg';
 import {portfolioProfile, portfolioTechnologies} from './data/portfolioProfile';
 import {getLanguageCode, Language, LanguageCode} from './services/language';
 import {downloadCV} from './services/utis';
+import {downloadDossier} from './services/dossier';
 import {CV} from './types/types';
 
 const cvByLanguage: Record<LanguageCode, CV> = {de: cvDe, en: cvEn};
@@ -26,7 +27,9 @@ const copy = {
     cv: 'CV Deutsch (PDF)',
     dossier: 'Bewerbungsdossier (ZIP)',
     preparing: 'PDF wird erstellt …',
+    preparingDossier: 'Dossier wird erstellt …',
     downloadError: 'Der CV konnte nicht heruntergeladen werden. Bitte versuche es erneut.',
+    dossierError: 'Das Dossier konnte nicht heruntergeladen werden. Bitte versuche es erneut.',
   },
   en: {
     portrait: 'Portrait of Marco Sanfratello',
@@ -42,17 +45,21 @@ const copy = {
     cv: 'CV English (PDF)',
     dossier: 'Application dossier (ZIP)',
     preparing: 'Preparing PDF …',
+    preparingDossier: 'Preparing dossier …',
     downloadError: 'The CV could not be downloaded. Please try again.',
+    dossierError: 'The application dossier could not be downloaded. Please try again.',
   },
 };
+
+type Download = 'cv' | 'dossier';
 
 function App() {
   const language = getLanguageCode();
   const cv = cvByLanguage[language];
   const text = copy[language];
   const profile = portfolioProfile[language];
-  const [downloading, setDownloading] = useState(false);
-  const [downloadFailed, setDownloadFailed] = useState(false);
+  const [downloading, setDownloading] = useState<Download | null>(null);
+  const [downloadError, setDownloadError] = useState<string>();
   const role = cv.categories.find(category => category.portfolioSection === 'career')
     ?.entries[0]?.content.title;
 
@@ -60,15 +67,19 @@ function App() {
     document.documentElement.lang = language;
   }, [language]);
 
-  async function handleDownload() {
-    setDownloading(true);
-    setDownloadFailed(false);
+  async function handleDownload(download: Download) {
+    setDownloading(download);
+    setDownloadError(undefined);
     try {
-      await downloadCV(cv, portrait, language);
+      if (download === 'cv') {
+        await downloadCV(cv, portrait, language);
+      } else {
+        await downloadDossier();
+      }
     } catch {
-      setDownloadFailed(true);
+      setDownloadError(download === 'cv' ? text.downloadError : text.dossierError);
     } finally {
-      setDownloading(false);
+      setDownloading(null);
     }
   }
 
@@ -109,14 +120,16 @@ function App() {
             </div>
             <img className="portfolio-portrait" src={portrait} alt={text.portrait}/>
             <div className="portfolio-downloads" aria-label={text.downloads} role="group">
-              <button className="portfolio-download portfolio-download-primary" type="button" disabled>
-                {text.dossier}
+              <button className="portfolio-download portfolio-download-primary" type="button"
+                      onClick={() => handleDownload('dossier')} disabled={downloading !== null}>
+                {downloading === 'dossier' ? text.preparingDossier : text.dossier}
               </button>
-              <button className="portfolio-download" type="button" onClick={handleDownload} disabled={downloading}>
-                {downloading ? text.preparing : text.cv}
+              <button className="portfolio-download" type="button"
+                      onClick={() => handleDownload('cv')} disabled={downloading !== null}>
+                {downloading === 'cv' ? text.preparing : text.cv}
               </button>
-              {downloadFailed && (
-                <p className="portfolio-download-error" role="alert">{text.downloadError}</p>
+              {downloadError && (
+                <p className="portfolio-download-error" role="alert">{downloadError}</p>
               )}
             </div>
           </section>

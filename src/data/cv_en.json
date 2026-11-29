@@ -116,7 +116,8 @@
           "content": {
             "title": "Bachelor’s Degree in Computer Science",
             "__html": [
-              "Bachelor of Science in Computer Science with a specialisation in Design and Management (iCompetence) at FHNW – University of Applied Sciences and Arts Northwestern Switzerland, Windisch, Switzerland"
+              "Bachelor of Science in Computer Science with a specialisation in Design and Management (iCompetence) at FHNW – University of Applied Sciences and Arts Northwestern Switzerland, Windisch, Switzerland",
+              "Additional International Track in Computer Science certificate for completing more than 60 credits taught in English"
             ]
           }
         },
@@ -267,14 +268,13 @@
         {
           "title": "2026",
           "content": {
-            "title": "Banking & Finance Essentials (BFE) – CYP",
+            "title": "Banking & Finance Essentials, Basic Module – CYP",
             "portfolio": {
               "title": "Banking & Finance Essentials · CYP",
-              "summary": "Passed the exam."
+              "summary": "Passed the Basic Module exam."
             },
             "__html": [
-              "- Passed the examination on 13 February 2026",
-              "- Grade: 5.0 / 80%"
+              "Passed the Basic Module exam on 13 February 2026."
             ]
           }
         },
@@ -293,13 +293,13 @@
         {
           "title": "2023",
           "content": {
-            "title": "Software Architecture (CPSAF iSAQB®)",
+            "title": "iSAQB® Certified Professional for Software Architecture – Foundation Level (CPSA-F)",
             "portfolio": {
-              "title": "Software Architecture · iSAQB® Foundation Level",
-              "summary": "Software architecture workshop."
+              "title": "Software Architecture · iSAQB® CPSA-F",
+              "summary": "Earned Foundation Level certification (Certible)."
             },
             "__html": [
-              "Workshop, Certified Professional for Software Architecture Foundation Level"
+              "Earned Foundation Level certification. Certification body: Certible."
             ]
           }
         },

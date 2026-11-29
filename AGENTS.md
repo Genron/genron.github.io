@@ -36,8 +36,8 @@ Aktualisiere die Liste automatisch, sobald sich der Status eines Features änder
 | --- | --- | --- |
 | Neue kompakte Landingpage ohne Download | `in_progress` | `redesign` |
 | Kompakter CV auf Deutsch und Englisch | `in_progress` | `redesign` |
-| Vollständiger CV auf Deutsch und Englisch | `open` | |
-| ZIP-Download | `open` | |
+| Vollständiger CV auf Deutsch und Englisch | `in_progress` | `redesign` |
+| ZIP-Download | `in_progress` | `redesign` |
 | Landingpage um ein aufklappbares vollständiges Resümee erweitern | `open` | |
 | Nach Skills filtern | `open` | |
 | Dynamischer CV-Export mit gefilterten Skills | `open` | |
@@ -65,7 +65,8 @@ Für neue Einträge bestätigte Angaben von Marco oder eindeutig zuordenbare Que
 - Die Datenreihenfolge bestimmt die Reihenfolge der Einträge und der PDF-Abschnitte. Auf der Startseite kennzeichnet `portfolioSection` die Kategorien `projects`, `career` und `learning`. Einträge mit `content.portfolio` erscheinen dort mit Kurzfassung und Zeitraum aus demselben CV-Eintrag.
 - Für `content.__html` ist Klartext pro Array-Element der Standard. Einen Link separat im vorhandenen Format `<a href='https://example.com'>Linktext</a>` ablegen. Nur geprüften Text und vertrauenswürdige Links übernehmen. Der PDF-Renderer erkennt Links anhand dieses genauen Formats und behandelt übrigen Inhalt als Klartext.
 - [`src/index.tsx`](src/index.tsx) registriert `/` für die Portfolio-Seite und `/cv` für den PDF-Viewer. [`src/App.tsx`](src/App.tsx) rendert das Portfolio mit Navigation, Sprachwechsel und Profilbild. Beide Routen akzeptieren `?l=de` und `?l=en`. [`src/services/language.ts`](src/services/language.ts) legt Englisch als Voreinstellung fest.
-- [`src/MyDocument.tsx`](src/MyDocument.tsx) rendert den kompakten A4-CV für den Viewer und den Download mit `@react-pdf/renderer`. PDF-Kopf, Fusszeile und typografische Vorgaben liegen in `src/Header.tsx`, `src/Footer.tsx`, `src/Avatar.tsx` und `src/styles.ts`. Die Startseite lädt den CV der aktiven Sprache herunter. Das Dossier ist als Platzhalter sichtbar.
+- [`src/MyDocument.tsx`](src/MyDocument.tsx) rendert den kompakten A4-CV für den Viewer und den Download. [`src/FullCvDocument.tsx`](src/FullCvDocument.tsx) rendert den vollständigen beruflichen CV. Beide verwenden `@react-pdf/renderer` und teilen Kopf, Fusszeile und Typografie.
+- Die Startseite lädt einzeln den kompakten CV der aktiven Sprache herunter. [`src/services/dossier.tsx`](src/services/dossier.tsx) bündelt beide kompakten und beide vollständigen CVs mit den bereinigten CYP- und iSAQB-Nachweisen. In `public/dossier/` werden nur die bereinigten öffentlichen Kopien abgelegt.
 - [`src/data/me.jpg`](src/data/me.jpg) ist das verwendete Profilbild für Website und PDF. Bei Änderungen an Name, Berufsbezeichnung oder Kontaktwegen auch die fest hinterlegten Angaben in `src/App.tsx`, `src/MyDocument.tsx`, `src/Footer.tsx` und `public/index.html` prüfen. Das Web-Layout liegt in `src/App.css` und `src/index.css`.
 
 ## Lokal entwickeln und prüfen
@@ -79,7 +80,7 @@ React 18, TypeScript, Create React App (`react-scripts`) und npm. Das Repository
 | `npm run build` | Produktionsbuild in `build/` erzeugen und die TypeScript-Kompilierung prüfen. |
 | `npm test -- --watchAll=false` | Vorhandene Jest-Tests einmalig ausführen. |
 
-[`src/App.test.tsx`](src/App.test.tsx) prüft die zweisprachige Startseite und die Sprachauswahl beim CV-Download.
+[`src/App.test.tsx`](src/App.test.tsx) prüft die zweisprachige Startseite, die Sprachauswahl beim CV-Download und den Dossier-Button.
 
 Bei Inhaltsänderungen die betroffenen Einträge auf `/?l=de` und `/?l=en` ansehen, den Sprachwechsel ausprobieren und den PDF-Download für beide Sprachen öffnen. Bei längeren Einträgen zusätzlich mobile Darstellung, Seitenumbrüche und Linkdarstellung prüfen. Bei Routing-Änderungen den direkten Aufruf von `/cv` auch auf GitHub Pages prüfen. Der lokale Entwicklungsserver und das statische Hosting können sich bei direkten Aufrufen unterscheiden.
 
