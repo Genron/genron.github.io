@@ -21,6 +21,8 @@ Dieses Repository ist das öffentliche Portfolio von Marco Sanfratello. Es verwa
 
 ## Inhalte pflegen
 
+Marcos Zertifikate und Weiterbildungsnachweise liegen als PDFs unter `C:\Users\Marco\Documents\Dokumente\arbeit\zertifikate`. Kopiere beim Redesign die benötigten PDFs in das Repository, sofern sie zur Veröffentlichung freigegeben sind.
+
 Die aktiven Inhaltsquellen sind [`src/data/cv_de.json`](src/data/cv_de.json) und [`src/data/cv_en.json`](src/data/cv_en.json). Inhaltliche Änderungen in beiden Sprachen nachvollziehen. Namen, Zeiträume, Rollen, Abschlüsse und Links müssen inhaltlich übereinstimmen. Formulierungen dürfen idiomatisch übersetzt werden.
 
 | Bereich DE / EN | Was hier gepflegt wird |
@@ -37,10 +39,10 @@ Für neue Einträge bestätigte Angaben von Marco oder eindeutig zuordenbare Que
 ## Datenformat und Darstellung
 
 - [`src/types/types.d.ts`](src/types/types.d.ts) definiert die aktive Struktur `CV` mit `title`, `subtitle` und einer geordneten Liste `categories`. Jede Kategorie hat einen Titel und `entries`. Jeder Eintrag hat `title`, optional `content.title` und `content.__html` als Array von Strings. Die ebenfalls deklarierte Struktur `CV_gen` wird von der aktuellen Darstellung nicht verwendet.
-- Die Reihenfolge in den Dateien bestimmt die Reihenfolge der Tabs, Einträge und PDF-Abschnitte. Die Website öffnet den ersten Tab standardmässig. Kategorietitel dienen auch als Tab-Schlüssel.
-- Für `content.__html` ist Klartext pro Array-Element der gemeinsame Standard für Web und PDF. Einen Link separat im vorhandenen Format `<a href='https://example.com'>Linktext</a>` ablegen. Die Website fügt diese Strings mit `dangerouslySetInnerHTML` ein. Nur geprüften Text und vertrauenswürdige Links übernehmen. Der PDF-Renderer erkennt Links anhand dieses genauen Formats und behandelt übrigen Inhalt als Klartext.
-- [`src/index.tsx`](src/index.tsx) registriert `/` für die Portfolio-Seite und `/cv` für den PDF-Viewer. [`src/App.tsx`](src/App.tsx) rendert Navigation, Sprachwechsel, Profilbild und Tabs mit React Bootstrap. Englisch ist die Voreinstellung. Beide Routen akzeptieren `?l=de` und `?l=en` für die Startsprache.
-- [`src/services/utis.tsx`](src/services/utis.tsx) liest den Sprachparameter und erstellt beim Download das PDF für die aktuell gewählte Sprache. [`src/MyDocument.tsx`](src/MyDocument.tsx) rendert Viewer und A4-Dokument mit `@react-pdf/renderer`. PDF-Kopf, Fusszeile und typografische Vorgaben liegen in `src/Header.tsx`, `src/Footer.tsx`, `src/Avatar.tsx` und `src/styles.ts`.
+- Die Datenreihenfolge bestimmt die Reihenfolge der Einträge und der PDF-Abschnitte. Auf der Startseite kennzeichnet `portfolioSection` die Kategorien `projects`, `career` und `learning`. Einträge mit `content.portfolio` erscheinen dort mit Kurzfassung und Zeitraum aus demselben CV-Eintrag.
+- Für `content.__html` ist Klartext pro Array-Element der Standard. Einen Link separat im vorhandenen Format `<a href='https://example.com'>Linktext</a>` ablegen. Nur geprüften Text und vertrauenswürdige Links übernehmen. Der PDF-Renderer erkennt Links anhand dieses genauen Formats und behandelt übrigen Inhalt als Klartext.
+- [`src/index.tsx`](src/index.tsx) registriert `/` für die Portfolio-Seite und `/cv` für den PDF-Viewer. [`src/App.tsx`](src/App.tsx) rendert das Portfolio mit Navigation, Sprachwechsel und Profilbild. Beide Routen akzeptieren `?l=de` und `?l=en`. [`src/services/language.ts`](src/services/language.ts) legt Englisch als Voreinstellung fest.
+- [`src/MyDocument.tsx`](src/MyDocument.tsx) rendert Viewer und A4-Dokument mit `@react-pdf/renderer`. PDF-Kopf, Fusszeile und typografische Vorgaben liegen in `src/Header.tsx`, `src/Footer.tsx`, `src/Avatar.tsx` und `src/styles.ts`. Die Startseite zeigt das Dossier und den CV der aktiven Sprache als Platzhalter. Die Anbindung der Downloads folgt separat.
 - [`src/data/me.jpg`](src/data/me.jpg) ist das verwendete Profilbild für Website und PDF. Bei Änderungen an Name, Berufsbezeichnung oder Kontaktwegen auch die fest hinterlegten Angaben in `src/App.tsx`, `src/MyDocument.tsx`, `src/Footer.tsx` und `public/index.html` prüfen. Das Web-Layout liegt in `src/App.css` und `src/index.css`.
 
 ## Lokal entwickeln und prüfen
@@ -54,7 +56,7 @@ React 18, TypeScript, Create React App (`react-scripts`) und npm. Das Repository
 | `npm run build` | Produktionsbuild in `build/` erzeugen und die TypeScript-Kompilierung prüfen. |
 | `npm test -- --watchAll=false` | Vorhandene Jest-Tests einmalig ausführen. |
 
-[`src/App.test.tsx`](src/App.test.tsx) erwartet noch den Create-React-App-Text „Learn React“. Die aktuelle Portfolio-Seite enthält ihn nicht. Der Test muss bei Arbeiten an der Testabdeckung auf das Portfolio ausgerichtet werden.
+[`src/App.test.tsx`](src/App.test.tsx) prüft die zweisprachige Startseite und ihre Download-Platzhalter.
 
 Bei Inhaltsänderungen die betroffenen Einträge auf `/?l=de` und `/?l=en` ansehen, den Sprachwechsel ausprobieren und den PDF-Download für beide Sprachen öffnen. Bei längeren Einträgen zusätzlich mobile Darstellung, Seitenumbrüche und Linkdarstellung prüfen. Bei Routing-Änderungen den direkten Aufruf von `/cv` auch auf GitHub Pages prüfen. Der lokale Entwicklungsserver und das statische Hosting können sich bei direkten Aufrufen unterscheiden.
 

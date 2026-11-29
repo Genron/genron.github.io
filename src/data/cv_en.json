@@ -74,11 +74,16 @@
     },
     {
       "title": "Career History",
+      "portfolioSection": "career",
       "entries": [
         {
           "title": "04/2025 - Present",
           "content": {
             "title": "Senior Software Engineer",
+            "portfolio": {
+              "title": "Senior Software Engineer · Dreyfus Söhne & Cie",
+              "summary": "Java and Spring Boot applications, financial messaging and systems integration."
+            },
             "__html": [
               "Dreyfus Söhne & Cie AG, Banquiers, Basel",
               "",
@@ -97,6 +102,10 @@
           "title": "03/2019 - 01/2025",
           "content": {
             "title": "Fullstack Software Engineer",
+            "portfolio": {
+              "title": "Fullstack Software Engineer · Karakun AG",
+              "summary": "Web applications using Java and Spring Boot on the backend and React and TypeScript on the frontend."
+            },
             "__html": [
               "Karakun AG, 4051 Basel"
             ]
@@ -234,6 +243,7 @@
     },
     {
       "title": "Further Education and Certifications",
+      "portfolioSection": "learning",
       "entries": [
         {
           "title": "2026",
@@ -258,6 +268,10 @@
           "title": "2026",
           "content": {
             "title": "Banking & Finance Essentials (BFE) – CYP",
+            "portfolio": {
+              "title": "Banking & Finance Essentials · CYP",
+              "summary": "Passed the exam."
+            },
             "__html": [
               "- Passed the examination on 13 February 2026",
               "- Grade: 5.0 / 80%"
@@ -280,6 +294,10 @@
           "title": "2023",
           "content": {
             "title": "Software Architecture (CPSAF iSAQB®)",
+            "portfolio": {
+              "title": "Software Architecture · iSAQB® Foundation Level",
+              "summary": "Software architecture workshop."
+            },
             "__html": [
               "Workshop, Certified Professional for Software Architecture Foundation Level"
             ]
@@ -380,11 +398,17 @@
     },
     {
       "title": "Projects",
+      "portfolioSection": "projects",
       "entries": [
         {
           "title": "2025 - Present",
           "content": {
             "title": "Financial Messaging Interface – Dreyfus Söhne & Cie AG",
+            "portfolio": {
+              "title": "Financial Messaging · Dreyfus Söhne & Cie",
+              "summary": "Designed the architecture and helped build a central application for processing financial messages.",
+              "technologies": ["Java", "Spring Boot", "IBM MQ"]
+            },
             "__html": [
               "Development of a new central application for inbound and outbound financial messaging",
               "Highlights:",
@@ -473,6 +497,11 @@
           "title": "2021 - 2023",
           "content": {
             "title": "ePlanung – Canton of Aargau",
+            "portfolio": {
+              "title": "ePlanung · Canton of Aargau",
+              "summary": "Designed the frontend architecture for digitising building applications.",
+              "technologies": ["React", "TypeScript", "Spring Boot"]
+            },
             "__html": [
               "Development of the new 'ePlanung' application as part of a digitalisation project for the Canton of Aargau",
               "Previously, building applications were managed on paper by municipalities and the canton. This was to be digitalised. The application digitalises the entire workflow and simplifies the work.",
@@ -530,6 +559,11 @@
           "title": "2020",
           "content": {
             "title": "Swiss National Bank, SNB",
+            "portfolio": {
+              "title": "Web Components · Swiss National Bank",
+              "summary": "Built a proof of concept for web components as part of a two-person team.",
+              "technologies": ["Angular", "Spring Boot"]
+            },
             "__html": [
               "Proof of concept for creating web components using various technologies. Part of a two-person internal team working for an external client.",
               "Technologies: Angular 9/10, Vaadin, Spring Boot, Node, Maven, Java 11, JavaScript"

@@ -1,6 +1,6 @@
 import {pdf} from "@react-pdf/renderer";
 import {MyDocument} from "../MyDocument";
-import {Lang, Language} from "../App";
+import {Lang} from "./language";
 import {CV} from "../types/types";
 
 export function downloadCV(cv: CV, avatar: string, selectedLanguage: Lang) {
@@ -18,32 +18,4 @@ export function downloadCV(cv: CV, avatar: string, selectedLanguage: Lang) {
         window.URL.revokeObjectURL(url);
       });
   };
-}
-
-export function from(o: any): string {
-  return JSON.stringify(o);
-}
-
-interface LocationMap {
-  [key: string]: string;
-}
-
-function useLocation(): LocationMap {
-  return window.location.search
-    .split(/[?&]/)
-    .reduce((m, c) => {
-      const [key, value] = c.split('=');
-      if (key) {
-        return Object.assign(m, {[key]: value});
-      }
-      return m;
-    }, {});
-}
-
-export function useLanguageLocation(lang: Lang) {
-  const map = useLocation();
-  if (map.l) {
-    return Language[map.l.toUpperCase()] || lang;
-  }
-  return lang;
 }

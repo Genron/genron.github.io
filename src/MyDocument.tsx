@@ -5,12 +5,11 @@ import {Header} from "./Header";
 
 import {Color, Font, Size} from "./styles";
 import {Footer} from "./Footer";
-import {Lang, Language} from "./App";
+import {getLanguageCode, Lang, Language} from "./services/language";
 
 import _cv_de from "./data/cv_de.json";
 import _cv_en from "./data/cv_en.json";
 import me from './data/me.jpg';
-import {useLanguageLocation} from "./services/utis";
 import Container from "react-bootstrap/Container";
 import Col from "react-bootstrap/Col";
 import Row from "react-bootstrap/Row";
@@ -24,8 +23,9 @@ interface Props {
 }
 
 export function MyDocument1() {
-  const lang = useLanguageLocation(Language.EN);
-  const cv = lang === Language.EN ? cv_en : cv_de;
+  const language = getLanguageCode();
+  const lang = Language[language];
+  const cv = language === 'en' ? cv_en : cv_de;
   return (
     <Container>
       <Row>
