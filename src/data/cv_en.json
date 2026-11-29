@@ -107,10 +107,18 @@
               "summary": "Web applications using Java and Spring Boot on the backend and React and TypeScript on the frontend."
             },
             "__html": [
-              "Karakun AG, 4051 Basel"
+              "Karakun AG, 4051 Basel",
+              "Developed web applications with Java and Spring Boot as well as React and TypeScript.",
+              "Designed the frontend architecture for ePlanung."
             ]
           }
-        },
+        }
+      ]
+    },
+    {
+      "title": "Education",
+      "portfolioSection": "education",
+      "entries": [
         {
           "title": "2015 - 2019",
           "content": {

@@ -28,7 +28,7 @@ export function FullCvDocument({avatar, cv, language}: Props) {
   const career = cv.categories.find(category => category.portfolioSection === 'career');
   const personal = cv.categories.find(category => category.title === copy.personal);
   const categories = cv.categories.filter(category =>
-    ['career', 'learning', 'projects'].includes(category.portfolioSection ?? '')
+    ['career', 'education', 'learning', 'projects'].includes(category.portfolioSection ?? '')
     || copy.professional.includes(category.title),
   );
   const publicEntries = personal?.entries.filter(entry => copy.publicEntries.includes(entry.title)) ?? [];
