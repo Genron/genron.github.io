@@ -1,4 +1,4 @@
-import {Fragment, useEffect, useState} from 'react';
+import {Fragment, useEffect, useRef, useState} from 'react';
 import './App.css';
 import cvDe from './data/cv_de.json';
 import cvEn from './data/cv_en.json';
@@ -52,6 +52,7 @@ const copy = {
 };
 
 type Download = 'cv' | 'dossier';
+const downloadCooldownMs = 500;
 
 function App() {
   const language = getLanguageCode();
@@ -59,7 +60,10 @@ function App() {
   const text = copy[language];
   const profile = portfolioProfile[language];
   const [downloading, setDownloading] = useState<Download | null>(null);
+  const [coolingDown, setCoolingDown] = useState<Download[]>([]);
   const [downloadError, setDownloadError] = useState<string>();
+  const downloadInProgress = useRef(false);
+  const cooldownTimers = useRef(new Map<Download, number>()).current;
   const role = cv.categories.find(category => category.portfolioSection === 'career')
     ?.entries[0]?.content.title;
 
@@ -67,7 +71,15 @@ function App() {
     document.documentElement.lang = language;
   }, [language]);
 
+  useEffect(() => () => {
+    cooldownTimers.forEach(timer => window.clearTimeout(timer));
+    cooldownTimers.clear();
+  }, [cooldownTimers]);
+
   async function handleDownload(download: Download) {
+    if (downloadInProgress.current || cooldownTimers.has(download)) return;
+
+    downloadInProgress.current = true;
     setDownloading(download);
     setDownloadError(undefined);
     try {
@@ -76,9 +88,16 @@ function App() {
       } else {
         await downloadDossier();
       }
+      const timer = window.setTimeout(() => {
+        cooldownTimers.delete(download);
+        setCoolingDown(Array.from(cooldownTimers.keys()));
+      }, downloadCooldownMs);
+      cooldownTimers.set(download, timer);
+      setCoolingDown(Array.from(cooldownTimers.keys()));
     } catch {
       setDownloadError(download === 'cv' ? text.downloadError : text.dossierError);
     } finally {
+      downloadInProgress.current = false;
       setDownloading(null);
     }
   }
@@ -121,11 +140,13 @@ function App() {
             <img className="portfolio-portrait" src={portrait} alt={text.portrait}/>
             <div className="portfolio-downloads" aria-label={text.downloads} role="group">
               <button className="portfolio-download portfolio-download-primary" type="button"
-                      onClick={() => handleDownload('dossier')} disabled={downloading !== null}>
+                      onClick={() => handleDownload('dossier')}
+                      disabled={downloading !== null || coolingDown.includes('dossier')}>
                 {downloading === 'dossier' ? text.preparingDossier : text.dossier}
               </button>
               <button className="portfolio-download" type="button"
-                      onClick={() => handleDownload('cv')} disabled={downloading !== null}>
+                      onClick={() => handleDownload('cv')}
+                      disabled={downloading !== null || coolingDown.includes('cv')}>
                 {downloading === 'cv' ? text.preparing : text.cv}
               </button>
               {downloadError && (

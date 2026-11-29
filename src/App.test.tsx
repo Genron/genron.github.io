@@ -1,5 +1,5 @@
 import React from 'react';
-import {fireEvent, render, screen, waitFor} from '@testing-library/react';
+import {act, fireEvent, render, screen, waitFor} from '@testing-library/react';
 import App from './App';
 import {downloadDossier} from './services/dossier';
 import {downloadCV} from './services/utis';
@@ -43,8 +43,70 @@ test.each([
     expect.any(String),
     language,
   );
-  await waitFor(() => expect(cv).toBeEnabled());
+  await waitFor(() => expect(dossier).toBeEnabled());
   fireEvent.click(dossier);
   expect(downloadDossier).toHaveBeenLastCalledWith();
-  await waitFor(() => expect(dossier).toBeEnabled());
+  await waitFor(() => expect(dossier).toHaveAccessibleName(dossierLabel));
+});
+
+test.each([
+  ['CV English (PDF)', 'Application dossier (ZIP)', downloadCV, downloadDossier],
+  ['Application dossier (ZIP)', 'CV English (PDF)', downloadDossier, downloadCV],
+] as const)('blocks repeated %s downloads during preparation and cooldown', async (
+  label, otherLabel, download, otherDownload,
+) => {
+  jest.useFakeTimers();
+  try {
+    window.history.replaceState(null, '', '/');
+    const generate = jest.mocked(download);
+    generate.mockClear();
+    jest.mocked(otherDownload).mockClear();
+    let finish!: () => void;
+    generate.mockReturnValueOnce(new Promise<void>(resolve => { finish = resolve; }));
+    render(<App />);
+    const button = screen.getByRole('button', {name: label});
+    const otherButton = screen.getByRole('button', {name: otherLabel});
+
+    act(() => {
+      fireEvent.click(button);
+      fireEvent.click(button);
+      fireEvent.click(otherButton);
+    });
+    expect(generate).toHaveBeenCalledTimes(1);
+    expect(otherDownload).not.toHaveBeenCalled();
+    expect(button).toBeDisabled();
+    expect(otherButton).toBeDisabled();
+
+    await act(async () => { finish(); });
+    expect(button).toHaveAccessibleName(label);
+    expect(otherButton).toBeEnabled();
+    act(() => { jest.advanceTimersByTime(499); });
+    expect(button).toBeDisabled();
+    fireEvent.click(button);
+    expect(generate).toHaveBeenCalledTimes(1);
+
+    act(() => { jest.advanceTimersByTime(1); });
+    expect(button).toBeEnabled();
+    await act(async () => { fireEvent.click(button); });
+    expect(generate).toHaveBeenCalledTimes(2);
+  } finally {
+    jest.useRealTimers();
+  }
+});
+
+test('allows an immediate retry after a failed download', async () => {
+  window.history.replaceState(null, '', '/');
+  const generate = jest.mocked(downloadDossier);
+  generate.mockClear();
+  generate.mockRejectedValueOnce(new Error('Download failed'));
+  render(<App />);
+  const button = screen.getByRole('button', {name: 'Application dossier (ZIP)'});
+
+  await act(async () => { fireEvent.click(button); });
+  expect(screen.getByRole('alert')).toHaveTextContent('Please try again.');
+  expect(button).toBeEnabled();
+
+  await act(async () => { fireEvent.click(button); });
+  expect(generate).toHaveBeenCalledTimes(2);
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
