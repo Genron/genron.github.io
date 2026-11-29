@@ -19,6 +19,27 @@ Dieses Repository ist das öffentliche Portfolio von Marco Sanfratello. Es verwa
 - Folge stets den bestehenden Konventionen des Repositories und den Konventionen der eingesetzten Technologien.
 - Nutze nach Möglichkeit die eingebauten Funktionen und APIs der jeweiligen Technologie. Entwickle eine eigene Lösung, wenn diese Funktionen die Anforderungen nicht abdecken.
 
+## Features
+
+Aktualisiere die Liste automatisch, sobald sich der Status eines Features ändert. Führe jedes Feature genau einmal im aktuellen Status.
+
+| Status | Wann er gilt |
+| --- | --- |
+| `open` | Das Feature ist offen und noch zu implementieren. |
+| `in_progress` | Das Feature ist in Bearbeitung. Gib den Implementierungsbranch an. |
+| `in_review` | Für das Feature ist ein Merge Request offen. Gib den Implementierungsbranch an. Wenn Marco das Feature zurückweist, setze es zurück auf `in_progress`. |
+| `done` | Das Feature wurde in `main` gemergt. |
+
+| Feature | Status | Branch |
+| --- | --- | --- |
+| Neue kompakte Landingpage ohne Download | `in_progress` | `redesign` |
+| Kompakter CV auf Deutsch und Englisch | `in_progress` | `redesign` |
+| Vollständiger CV auf Deutsch und Englisch | `open` | |
+| ZIP-Download | `open` | |
+| Landingpage um ein aufklappbares vollständiges Resümee erweitern | `open` | |
+| Nach Skills filtern | `open` | |
+| Dynamischer CV-Export mit gefilterten Skills | `open` | |
+
 ## Inhalte pflegen
 
 Marcos Zertifikate und Weiterbildungsnachweise liegen als PDFs unter `C:\Users\Marco\Documents\Dokumente\arbeit\zertifikate`. Kopiere beim Redesign die benötigten PDFs in das Repository, sofern sie zur Veröffentlichung freigegeben sind.
@@ -42,7 +63,7 @@ Für neue Einträge bestätigte Angaben von Marco oder eindeutig zuordenbare Que
 - Die Datenreihenfolge bestimmt die Reihenfolge der Einträge und der PDF-Abschnitte. Auf der Startseite kennzeichnet `portfolioSection` die Kategorien `projects`, `career` und `learning`. Einträge mit `content.portfolio` erscheinen dort mit Kurzfassung und Zeitraum aus demselben CV-Eintrag.
 - Für `content.__html` ist Klartext pro Array-Element der Standard. Einen Link separat im vorhandenen Format `<a href='https://example.com'>Linktext</a>` ablegen. Nur geprüften Text und vertrauenswürdige Links übernehmen. Der PDF-Renderer erkennt Links anhand dieses genauen Formats und behandelt übrigen Inhalt als Klartext.
 - [`src/index.tsx`](src/index.tsx) registriert `/` für die Portfolio-Seite und `/cv` für den PDF-Viewer. [`src/App.tsx`](src/App.tsx) rendert das Portfolio mit Navigation, Sprachwechsel und Profilbild. Beide Routen akzeptieren `?l=de` und `?l=en`. [`src/services/language.ts`](src/services/language.ts) legt Englisch als Voreinstellung fest.
-- [`src/MyDocument.tsx`](src/MyDocument.tsx) rendert Viewer und A4-Dokument mit `@react-pdf/renderer`. PDF-Kopf, Fusszeile und typografische Vorgaben liegen in `src/Header.tsx`, `src/Footer.tsx`, `src/Avatar.tsx` und `src/styles.ts`. Die Startseite zeigt das Dossier und den CV der aktiven Sprache als Platzhalter. Die Anbindung der Downloads folgt separat.
+- [`src/MyDocument.tsx`](src/MyDocument.tsx) rendert den kompakten A4-CV für den Viewer und den Download mit `@react-pdf/renderer`. PDF-Kopf, Fusszeile und typografische Vorgaben liegen in `src/Header.tsx`, `src/Footer.tsx`, `src/Avatar.tsx` und `src/styles.ts`. Die Startseite lädt den CV der aktiven Sprache herunter. Das Dossier ist als Platzhalter sichtbar.
 - [`src/data/me.jpg`](src/data/me.jpg) ist das verwendete Profilbild für Website und PDF. Bei Änderungen an Name, Berufsbezeichnung oder Kontaktwegen auch die fest hinterlegten Angaben in `src/App.tsx`, `src/MyDocument.tsx`, `src/Footer.tsx` und `public/index.html` prüfen. Das Web-Layout liegt in `src/App.css` und `src/index.css`.
 
 ## Lokal entwickeln und prüfen
@@ -56,7 +77,7 @@ React 18, TypeScript, Create React App (`react-scripts`) und npm. Das Repository
 | `npm run build` | Produktionsbuild in `build/` erzeugen und die TypeScript-Kompilierung prüfen. |
 | `npm test -- --watchAll=false` | Vorhandene Jest-Tests einmalig ausführen. |
 
-[`src/App.test.tsx`](src/App.test.tsx) prüft die zweisprachige Startseite und ihre Download-Platzhalter.
+[`src/App.test.tsx`](src/App.test.tsx) prüft die zweisprachige Startseite und die Sprachauswahl beim CV-Download.
 
 Bei Inhaltsänderungen die betroffenen Einträge auf `/?l=de` und `/?l=en` ansehen, den Sprachwechsel ausprobieren und den PDF-Download für beide Sprachen öffnen. Bei längeren Einträgen zusätzlich mobile Darstellung, Seitenumbrüche und Linkdarstellung prüfen. Bei Routing-Änderungen den direkten Aufruf von `/cv` auch auf GitHub Pages prüfen. Der lokale Entwicklungsserver und das statische Hosting können sich bei direkten Aufrufen unterscheiden.
 

@@ -1,11 +1,16 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import {fireEvent, render, screen, waitFor} from '@testing-library/react';
 import App from './App';
+import {downloadCV} from './services/utis';
+
+jest.mock('./services/utis', () => ({
+  downloadCV: jest.fn().mockResolvedValue(undefined),
+}));
 
 test.each([
   ['', 'en', 'Application dossier (ZIP)', 'CV English (PDF)', 'Career History', 'Selected Training'],
   ['?l=de', 'de', 'Bewerbungsdossier (ZIP)', 'CV Deutsch (PDF)', 'Beruflicher Werdegang', 'Ausgewählte Weiterbildungen'],
-])('shows only the dossier and active-language CV at /%s', (
+])('offers the active-language CV download at /%s', async (
   query, language, dossierLabel, cvLabel, careerTitle, trainingTitle,
 ) => {
   window.history.replaceState(null, '', `/${query}`);
@@ -24,5 +29,14 @@ test.each([
   expect(dossier).toHaveClass('portfolio-download-primary');
   expect(dossier).toBeDisabled();
   expect(cv).toHaveAccessibleName(cvLabel);
-  expect(cv).toBeDisabled();
+  expect(cv).toBeEnabled();
+  fireEvent.click(cv);
+  expect(downloadCV).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      categories: expect.arrayContaining([expect.objectContaining({title: careerTitle})]),
+    }),
+    expect.any(String),
+    language,
+  );
+  await waitFor(() => expect(cv).toBeEnabled());
 });

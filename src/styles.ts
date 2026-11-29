@@ -1,14 +1,14 @@
 export const Color = {
-  primary: '#1e7c9f',
-  secondary: '#a22fb4',
-  fontColor: '#363b3d',
-}
+  ink: '#17253a',
+  muted: '#4f5c6c',
+  accent: '#174c71',
+  rule: '#d8dfe3',
+  paper: '#faf9f6',
+};
+
 export const Font = {
   regular: 'Helvetica',
   bold: 'Helvetica-Bold',
-}
-export const Size = {
-  H1: 19,//14,
-  H2: 11,//7,
-  p: 8,//5.5,
-}
+};
+
+export const pageInset = 46;

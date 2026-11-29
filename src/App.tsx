@@ -1,9 +1,11 @@
-import {useEffect} from 'react';
+import {Fragment, useEffect, useState} from 'react';
 import './App.css';
 import cvDe from './data/cv_de.json';
 import cvEn from './data/cv_en.json';
 import portrait from './data/me.jpg';
+import {portfolioProfile, portfolioTechnologies} from './data/portfolioProfile';
 import {getLanguageCode, Language, LanguageCode} from './services/language';
+import {downloadCV} from './services/utis';
 import {CV} from './types/types';
 
 const cvByLanguage: Record<LanguageCode, CV> = {de: cvDe, en: cvEn};
@@ -11,15 +13,10 @@ const sectionOrder = ['projects', 'career', 'learning'] as const;
 
 const copy = {
   de: {
-    focus: 'Java, Spring Boot und Bankenintegration',
-    introduction: 'Fullstack-Erfahrung mit TypeScript, React und Angular.',
     portrait: 'Porträt von Marco Sanfratello',
     navigation: 'Seitennavigation',
     languages: 'Sprache',
     expertise: 'Expertise',
-    domain: 'Fachdomäne',
-    domainFocus: 'Bankenintegration · Financial Messaging · ISO 20022',
-    technologies: 'Technologien',
     sections: {
       projects: {nav: 'Projekte', title: 'Ausgewählte Projekte'},
       career: {nav: 'Werdegang', title: 'Beruflicher Werdegang'},
@@ -28,17 +25,14 @@ const copy = {
     downloads: 'Downloads',
     cv: 'CV Deutsch (PDF)',
     dossier: 'Bewerbungsdossier (ZIP)',
+    preparing: 'PDF wird erstellt …',
+    downloadError: 'Der CV konnte nicht heruntergeladen werden. Bitte versuche es erneut.',
   },
   en: {
-    focus: 'Java, Spring Boot and banking integration',
-    introduction: 'Full-stack experience with TypeScript, React and Angular.',
     portrait: 'Portrait of Marco Sanfratello',
     navigation: 'Site navigation',
     languages: 'Language',
     expertise: 'Expertise',
-    domain: 'Domain',
-    domainFocus: 'Banking integration · Financial messaging · ISO 20022',
-    technologies: 'Technologies',
     sections: {
       projects: {nav: 'Projects', title: 'Selected Projects'},
       career: {nav: 'Career', title: 'Career History'},
@@ -47,6 +41,8 @@ const copy = {
     downloads: 'Downloads',
     cv: 'CV English (PDF)',
     dossier: 'Application dossier (ZIP)',
+    preparing: 'Preparing PDF …',
+    downloadError: 'The CV could not be downloaded. Please try again.',
   },
 };
 
@@ -54,12 +50,27 @@ function App() {
   const language = getLanguageCode();
   const cv = cvByLanguage[language];
   const text = copy[language];
+  const profile = portfolioProfile[language];
+  const [downloading, setDownloading] = useState(false);
+  const [downloadFailed, setDownloadFailed] = useState(false);
   const role = cv.categories.find(category => category.portfolioSection === 'career')
     ?.entries[0]?.content.title;
 
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+
+  async function handleDownload() {
+    setDownloading(true);
+    setDownloadFailed(false);
+    try {
+      await downloadCV(cv, portrait, language);
+    } catch {
+      setDownloadFailed(true);
+    } finally {
+      setDownloading(false);
+    }
+  }
 
   return (
     <div className="portfolio">
@@ -93,15 +104,20 @@ function App() {
             <div className="portfolio-intro">
               <h1 id="portfolio-name">{cv.title}</h1>
               <p className="portfolio-role">{role}</p>
-              <p className="portfolio-focus">{text.focus}</p>
-              <p className="portfolio-summary">{text.introduction}</p>
+              <p className="portfolio-focus">{profile.focus}</p>
+              <p className="portfolio-summary">{profile.introduction}</p>
             </div>
             <img className="portfolio-portrait" src={portrait} alt={text.portrait}/>
             <div className="portfolio-downloads" aria-label={text.downloads} role="group">
               <button className="portfolio-download portfolio-download-primary" type="button" disabled>
                 {text.dossier}
               </button>
-              <button className="portfolio-download" type="button" disabled>{text.cv}</button>
+              <button className="portfolio-download" type="button" onClick={handleDownload} disabled={downloading}>
+                {downloading ? text.preparing : text.cv}
+              </button>
+              {downloadFailed && (
+                <p className="portfolio-download-error" role="alert">{text.downloadError}</p>
+              )}
             </div>
           </section>
 
@@ -109,12 +125,19 @@ function App() {
             <h2>{text.expertise}</h2>
             <dl className="portfolio-expertise">
               <div>
-                <dt>{text.domain}</dt>
-                <dd>{text.domainFocus}</dd>
+                <dt>{profile.domainLabel}</dt>
+                <dd>{profile.domain.join(' · ')}</dd>
               </div>
               <div>
-                <dt>{text.technologies}</dt>
-                <dd>Java · Spring Boot · IBM MQ<br/>TypeScript · React · Angular</dd>
+                <dt>{profile.technologyLabel}</dt>
+                <dd>
+                  {portfolioTechnologies.map((technologies, index) => (
+                    <Fragment key={technologies[0]}>
+                      {index > 0 && <br/>}
+                      {technologies.join(' · ')}
+                    </Fragment>
+                  ))}
+                </dd>
               </div>
             </dl>
           </section>

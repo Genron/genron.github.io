@@ -153,6 +153,16 @@
   color: var(--paper);
 }
 
+.portfolio-download:not(:disabled):hover {
+  border-color: var(--accent);
+}
+
+.portfolio .portfolio-download-error {
+  flex-basis: 100%;
+  color: #992f29;
+  font-size: 0.875rem;
+}
+
 .portfolio-section {
   padding-block: 1.625rem 2rem;
   border-top: 1px solid var(--rule);
