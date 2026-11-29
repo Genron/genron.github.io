@@ -34,10 +34,10 @@ Aktualisiere die Liste automatisch, sobald sich der Status eines Features änder
 
 | Feature | Status | Branch |
 | --- | --- | --- |
-| Neue kompakte Landingpage ohne Download | `in_progress` | `redesign` |
-| Kompakter CV auf Deutsch und Englisch | `in_progress` | `redesign` |
-| Vollständiger CV auf Deutsch und Englisch | `in_progress` | `redesign` |
-| ZIP-Download | `in_progress` | `redesign` |
+| Neue kompakte Landingpage ohne Download | `in_review` | `redesign` |
+| Kompakter CV auf Deutsch und Englisch | `in_review` | `redesign` |
+| Vollständiger CV auf Deutsch und Englisch | `in_review` | `redesign` |
+| ZIP-Download | `in_review` | `redesign` |
 | Landingpage um ein aufklappbares vollständiges Resümee erweitern | `open` | |
 | Nach Skills filtern | `open` | |
 | Dynamischer CV-Export mit gefilterten Skills | `open` | |
