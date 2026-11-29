@@ -8,12 +8,12 @@ import {fullCvStyles as styles} from './FullCvDocument.styles';
 import {CategoryEntry, CV} from './types/types';
 
 const fullCvCopy = {
-  de: {title: 'Vollständiger Lebenslauf', personal: 'Persönliche Daten', about: 'Profil und Sprachen',
+  de: {title: 'Vollständiger Lebenslauf', personal: 'Persönliche Daten',
     professional: ['Fähigkeiten', 'Vorträge'], projectDetails: ['Rolle:', 'Technologien:'],
-    publicEntries: ['Kurzprofil', 'Sprachen']},
-  en: {title: 'Full curriculum vitae', personal: 'Personal Details', about: 'Profile and languages',
+    profile: 'Kurzprofil', languages: 'Sprachen'},
+  en: {title: 'Full curriculum vitae', personal: 'Personal Details',
     professional: ['Skills', 'Presentations'], projectDetails: ['Role:', 'Technologies:'],
-    publicEntries: ['Profile', 'Languages']},
+    profile: 'Profile', languages: 'Languages'},
 };
 
 interface Props {
@@ -31,19 +31,27 @@ export function FullCvDocument({avatar, cv, language}: Props) {
     ['career', 'education', 'learning', 'projects'].includes(category.portfolioSection ?? '')
     || copy.professional.includes(category.title),
   );
-  const publicEntries = personal?.entries.filter(entry => copy.publicEntries.includes(entry.title)) ?? [];
+  const introduction = personal?.entries.find(entry => entry.title === copy.profile)
+    ?.content.__html.map(line => line.trim()).filter(Boolean).join(' ') || profile.introduction;
+  const languages = personal?.entries.find(entry => entry.title === copy.languages)
+    ?.content.__html.map(line => line.replace(/^- /, '').trim()).filter(Boolean) ?? [];
 
   return (
     <Document title={`${cv.title} | ${copy.title}`} author={cv.title} language={language}>
       <Page size="A4" style={styles.page}>
         <Header image={avatar} title={cv.title} role={career?.entries[0]?.content.title}
-                focus={profile.focus} introduction={profile.introduction}/>
+                focus={profile.focus} introduction={introduction}/>
         <View style={styles.content}>
           {categories.map(category => (
             <FullCvSection key={category.title} title={category.title} entries={category.entries}
                            projectDetails={category.portfolioSection === 'projects' ? copy.projectDetails : undefined}/>
           ))}
-          <FullCvSection title={copy.about} entries={publicEntries} repeatHeading={false}/>
+          {languages.length > 0 && (
+            <View wrap={false} style={styles.section}>
+              <FullCvSectionHeading title={copy.languages}/>
+              <Text style={styles.body}>{languages.join(' · ')}</Text>
+            </View>
+          )}
         </View>
         <Footer label={copy.title} language={language}/>
       </Page>
@@ -51,38 +59,33 @@ export function FullCvDocument({avatar, cv, language}: Props) {
   );
 }
 
-function FullCvSection({title, entries, projectDetails, repeatHeading = true}: {
+function FullCvSection({title, entries, projectDetails}: {
   title: string;
   entries: CategoryEntry[];
   projectDetails?: string[];
-  repeatHeading?: boolean;
 }) {
-  const [first, ...remaining] = entries;
-  if (!first) return null;
-
-  const heading = (
-    <View fixed={repeatHeading} style={styles.sectionHeader}>
-      <Text style={styles.sectionTitle}>{title}</Text>
-    </View>
-  );
+  if (!entries.length) return null;
 
   return (
     <>
       {/* Keep a repeated heading off the previous page when its first entry needs to wrap. */}
-      {repeatHeading && <View minPresenceAhead={projectDetails ? 190 : 78}/>}
+      <View minPresenceAhead={projectDetails ? 190 : 78}/>
       <View style={styles.section}>
-        {repeatHeading ? heading : (
-          <View wrap={false}>
-            {heading}
-            <FullCvEntry entry={first}/>
-          </View>
-        )}
-        {(repeatHeading ? entries : remaining).map(entry => (
+        <FullCvSectionHeading title={title} fixed/>
+        {entries.map(entry => (
           <FullCvEntry key={`${entry.title}-${entry.content.title ?? ''}`} entry={entry}
                        projectDetails={projectDetails}/>
         ))}
       </View>
     </>
+  );
+}
+
+function FullCvSectionHeading({title, fixed = false}: {title: string; fixed?: boolean}) {
+  return (
+    <View fixed={fixed} style={styles.sectionHeader}>
+      <Text style={styles.sectionTitle}>{title}</Text>
+    </View>
   );
 }
 

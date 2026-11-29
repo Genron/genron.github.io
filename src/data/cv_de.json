@@ -9,19 +9,9 @@
           "title": "Kurzprofil",
           "content": {
             "__html": [
-              "Als Senior Software Engineer mit Schwerpunkt Java, Spring und React verbinde ich technische Tiefe mit einer ausgeprägten Freude an komplexen Problemstellungen.",
-              "In den vergangenen Jahren habe ich mich sowohl fachlich als auch persönlich stark weiterentwickelt und zunehmend Verantwortung für Architektur, technische Entscheidungen und die Umsetzung anspruchsvoller Projekte übernommen.",
-              "",
-              "Meine besondere Stärke liegt in der selbständigen Bearbeitung komplexer Aufgaben. Dabei ist mir wichtig, bestehende Systeme nicht nur funktional weiterzuentwickeln, sondern auch langfristig wartbar, testbar und verständlich zu gestalten.",
-              "Dies reicht von der schrittweisen Modernisierung historisch gewachsener Legacy-Applikationen bis zur eigenständigen Konzeption und Umsetzung von Greenfield-Lösungen.",
-              "",
-              "Neben meiner Tätigkeit als Entwickler interessieren mich zunehmend Softwarearchitektur und technische Führung. Im Rahmen eines Greenfield-Projekts habe ich bereits die Gesamtarchitektur ausgearbeitet und eine kombinierte Architekt- und Projektleiterrolle übernommen.",
-              "",
-              "Teamarbeit und technischer Austausch sind mir wichtig. Ich engagiere mich aktiv in Entwicklerveranstaltungen und teile Wissen beispielsweise zu Architektur, Testbarkeit und eingesetzten Werkzeugen.",
-              "Neue Technologien und Entwicklungen, insbesondere im Bereich AI-assisted Software Development, beobachte ich mit grossem Interesse und setze KI bewusst als unterstützendes Werkzeug ein.",
-              "",
-              "Dank meiner guten Auffassungsgabe kann ich komplexe Aufgaben schnell erfassen und bearbeiten. Eine gute Teamatmosphäre ist für mich ein wesentlicher Erfolgsfaktor und ermöglicht mir, mich durch Zusammenarbeit kontinuierlich weiterzuentwickeln. Merge Requests, Retrospektiven und gelegentliche Teamevents sind mir deshalb wichtig.",
-              "Bei Karakun habe ich durch die Mitarbeit an unterschiedlichen Projekten mit verschiedenen Technologiestacks in kurzer Zeit viel Erfahrung gesammelt. Dadurch bin ich flexibel gegenüber neuen Technologien und Projekten, vielseitig einsetzbar und offen für neue Herausforderungen."
+              "Ich entwickle Bankanwendungen für den Austausch von Finanznachrichten.",
+              "Bestehende Systeme modernisiere ich schrittweise und sichere Änderungen durch automatisierte Tests ab.",
+              "Bei Neuentwicklungen übernehme ich Verantwortung für Architektur und Umsetzung."
             ]
           }
         },

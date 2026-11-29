@@ -9,19 +9,9 @@
           "title": "Profile",
           "content": {
             "__html": [
-              "As a Senior Software Engineer specialising in Java, Spring and React, I combine technical depth with a strong enthusiasm for complex problems.",
-              "Over the past few years, I have developed considerably both professionally and personally, taking on increasing responsibility for architecture, technical decisions and the implementation of challenging projects.",
-              "",
-              "My particular strength lies in working independently on complex tasks. I consider it important not only to extend the functionality of existing systems but also to make them maintainable, testable and understandable in the long term.",
-              "This ranges from the gradual modernisation of historically evolved legacy applications to the independent design and implementation of greenfield solutions.",
-              "",
-              "Alongside my work as a developer, I am increasingly interested in software architecture and technical leadership. In a greenfield project, I have already designed the overall architecture and taken on a combined architect and project lead role.",
-              "",
-              "Teamwork and technical exchange are important to me. I actively participate in developer events and share knowledge on topics such as architecture, testability and the tools we use.",
-              "I follow new technologies and developments with great interest, particularly in AI-assisted software development, and deliberately use AI as a supporting tool.",
-              "",
-              "Thanks to my ability to grasp new concepts quickly, I can understand and tackle complex tasks rapidly. A positive team atmosphere is a key success factor for me and enables me to develop continuously through collaboration. Merge requests, retrospectives and occasional team events are therefore important to me.",
-              "At Karakun, working on different projects with various technology stacks enabled me to gain considerable experience in a short time. As a result, I am adaptable to new technologies and projects, versatile and open to new challenges."
+              "I build banking applications that exchange financial messages.",
+              "I modernise existing systems incrementally and use automated tests to safeguard changes.",
+              "For new applications, I take responsibility for architecture and delivery."
             ]
           }
         },
