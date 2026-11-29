@@ -18,8 +18,33 @@ Dieses Repository ist das öffentliche Portfolio von Marco Sanfratello. Es verwa
 - Halte dich an die SOLID-Prinzipien. Richte Verantwortlichkeiten und Schnittstellen an der jeweiligen Aufgabe aus.
 - Folge stets den bestehenden Konventionen des Repositories und den Konventionen der eingesetzten Technologien.
 - Nutze nach Möglichkeit die eingebauten Funktionen und APIs der jeweiligen Technologie. Entwickle eine eigene Lösung, wenn diese Funktionen die Anforderungen nicht abdecken.
+- Frage Marco vor dem Hinzufügen jeder neuen Abhängigkeit und warte auf seine Zustimmung.
+- Definiere Styles in separaten Style-Dateien. Lege Styles nur im Notfall direkt in React-Komponenten fest, wenn sich die Anforderung mit einer separaten Style-Datei nicht umsetzen lässt.
+
+## Features
+
+Aktualisiere die Liste automatisch, sobald sich der Status eines Features ändert. Führe jedes Feature genau einmal im aktuellen Status.
+
+| Status | Wann er gilt |
+| --- | --- |
+| `open` | Das Feature ist offen und noch zu implementieren. |
+| `in_progress` | Das Feature ist in Bearbeitung. Gib den Implementierungsbranch an. |
+| `in_review` | Für das Feature ist ein Merge Request offen. Gib den Implementierungsbranch an. Wenn Marco das Feature zurückweist, setze es zurück auf `in_progress`. |
+| `done` | Das Feature wurde in `main` gemergt. |
+
+| Feature | Status | Branch |
+| --- | --- | --- |
+| Neue kompakte Landingpage ohne Download | `in_review` | `redesign` |
+| Kompakter CV auf Deutsch und Englisch | `in_review` | `redesign` |
+| Vollständiger CV auf Deutsch und Englisch | `in_review` | `redesign` |
+| ZIP-Download | `in_review` | `redesign` |
+| Landingpage um ein aufklappbares vollständiges Resümee erweitern | `open` | |
+| Nach Skills filtern | `open` | |
+| Dynamischer CV-Export mit gefilterten Skills | `open` | |
 
 ## Inhalte pflegen
+
+Marcos Zertifikate und Weiterbildungsnachweise liegen als PDFs unter `C:\Users\Marco\Documents\Dokumente\arbeit\zertifikate`. Kopiere beim Redesign die benötigten PDFs in das Repository, sofern sie zur Veröffentlichung freigegeben sind.
 
 Die aktiven Inhaltsquellen sind [`src/data/cv_de.json`](src/data/cv_de.json) und [`src/data/cv_en.json`](src/data/cv_en.json). Inhaltliche Änderungen in beiden Sprachen nachvollziehen. Namen, Zeiträume, Rollen, Abschlüsse und Links müssen inhaltlich übereinstimmen. Formulierungen dürfen idiomatisch übersetzt werden.
 
@@ -37,10 +62,11 @@ Für neue Einträge bestätigte Angaben von Marco oder eindeutig zuordenbare Que
 ## Datenformat und Darstellung
 
 - [`src/types/types.d.ts`](src/types/types.d.ts) definiert die aktive Struktur `CV` mit `title`, `subtitle` und einer geordneten Liste `categories`. Jede Kategorie hat einen Titel und `entries`. Jeder Eintrag hat `title`, optional `content.title` und `content.__html` als Array von Strings. Die ebenfalls deklarierte Struktur `CV_gen` wird von der aktuellen Darstellung nicht verwendet.
-- Die Reihenfolge in den Dateien bestimmt die Reihenfolge der Tabs, Einträge und PDF-Abschnitte. Die Website öffnet den ersten Tab standardmässig. Kategorietitel dienen auch als Tab-Schlüssel.
-- Für `content.__html` ist Klartext pro Array-Element der gemeinsame Standard für Web und PDF. Einen Link separat im vorhandenen Format `<a href='https://example.com'>Linktext</a>` ablegen. Die Website fügt diese Strings mit `dangerouslySetInnerHTML` ein. Nur geprüften Text und vertrauenswürdige Links übernehmen. Der PDF-Renderer erkennt Links anhand dieses genauen Formats und behandelt übrigen Inhalt als Klartext.
-- [`src/index.tsx`](src/index.tsx) registriert `/` für die Portfolio-Seite und `/cv` für den PDF-Viewer. [`src/App.tsx`](src/App.tsx) rendert Navigation, Sprachwechsel, Profilbild und Tabs mit React Bootstrap. Englisch ist die Voreinstellung. Beide Routen akzeptieren `?l=de` und `?l=en` für die Startsprache.
-- [`src/services/utis.tsx`](src/services/utis.tsx) liest den Sprachparameter und erstellt beim Download das PDF für die aktuell gewählte Sprache. [`src/MyDocument.tsx`](src/MyDocument.tsx) rendert Viewer und A4-Dokument mit `@react-pdf/renderer`. PDF-Kopf, Fusszeile und typografische Vorgaben liegen in `src/Header.tsx`, `src/Footer.tsx`, `src/Avatar.tsx` und `src/styles.ts`.
+- Die Datenreihenfolge bestimmt die Reihenfolge der Einträge und der PDF-Abschnitte. Auf der Startseite kennzeichnet `portfolioSection` die Kategorien `projects`, `career` und `learning`. Einträge mit `content.portfolio` erscheinen dort mit Kurzfassung und Zeitraum aus demselben CV-Eintrag.
+- Für `content.__html` ist Klartext pro Array-Element der Standard. Einen Link separat im vorhandenen Format `<a href='https://example.com'>Linktext</a>` ablegen. Nur geprüften Text und vertrauenswürdige Links übernehmen. Der PDF-Renderer erkennt Links anhand dieses genauen Formats und behandelt übrigen Inhalt als Klartext.
+- [`src/index.tsx`](src/index.tsx) registriert `/` für die Portfolio-Seite und `/cv` für den PDF-Viewer. [`src/App.tsx`](src/App.tsx) rendert das Portfolio mit Navigation, Sprachwechsel und Profilbild. Beide Routen akzeptieren `?l=de` und `?l=en`. [`src/services/language.ts`](src/services/language.ts) legt Englisch als Voreinstellung fest.
+- [`src/MyDocument.tsx`](src/MyDocument.tsx) rendert den kompakten A4-CV für den Viewer und den Download. [`src/FullCvDocument.tsx`](src/FullCvDocument.tsx) rendert den vollständigen beruflichen CV. Beide verwenden `@react-pdf/renderer` und teilen Kopf, Fusszeile und Typografie.
+- Die Startseite lädt einzeln den kompakten CV der aktiven Sprache herunter. [`src/services/dossier.tsx`](src/services/dossier.tsx) bündelt beide kompakten und beide vollständigen CVs mit den bereinigten CYP- und iSAQB-Nachweisen. In `public/dossier/` werden nur die bereinigten öffentlichen Kopien abgelegt.
 - [`src/data/me.jpg`](src/data/me.jpg) ist das verwendete Profilbild für Website und PDF. Bei Änderungen an Name, Berufsbezeichnung oder Kontaktwegen auch die fest hinterlegten Angaben in `src/App.tsx`, `src/MyDocument.tsx`, `src/Footer.tsx` und `public/index.html` prüfen. Das Web-Layout liegt in `src/App.css` und `src/index.css`.
 
 ## Lokal entwickeln und prüfen
@@ -54,7 +80,7 @@ React 18, TypeScript, Create React App (`react-scripts`) und npm. Das Repository
 | `npm run build` | Produktionsbuild in `build/` erzeugen und die TypeScript-Kompilierung prüfen. |
 | `npm test -- --watchAll=false` | Vorhandene Jest-Tests einmalig ausführen. |
 
-[`src/App.test.tsx`](src/App.test.tsx) erwartet noch den Create-React-App-Text „Learn React“. Die aktuelle Portfolio-Seite enthält ihn nicht. Der Test muss bei Arbeiten an der Testabdeckung auf das Portfolio ausgerichtet werden.
+[`src/App.test.tsx`](src/App.test.tsx) prüft die zweisprachige Startseite, die Sprachauswahl beim CV-Download und den Dossier-Button.
 
 Bei Inhaltsänderungen die betroffenen Einträge auf `/?l=de` und `/?l=en` ansehen, den Sprachwechsel ausprobieren und den PDF-Download für beide Sprachen öffnen. Bei längeren Einträgen zusätzlich mobile Darstellung, Seitenumbrüche und Linkdarstellung prüfen. Bei Routing-Änderungen den direkten Aufruf von `/cv` auch auf GitHub Pages prüfen. Der lokale Entwicklungsserver und das statische Hosting können sich bei direkten Aufrufen unterscheiden.
 

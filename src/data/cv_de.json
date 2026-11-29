@@ -74,11 +74,16 @@
     },
     {
       "title": "Beruflicher Werdegang",
+      "portfolioSection": "career",
       "entries": [
         {
           "title": "04/2025 - heute",
           "content": {
             "title": "Senior Software Engineer",
+            "portfolio": {
+              "title": "Senior Software Engineer · Dreyfus Söhne & Cie",
+              "summary": "Java- und Spring-Boot-Anwendungen, Finanznachrichten und Systemintegration."
+            },
             "__html": [
               "Dreyfus Söhne & Cie AG, Banquiers, Basel",
               "",
@@ -97,6 +102,10 @@
           "title": "03/2019 - 01/2025",
           "content": {
             "title": "Fullstack Software Engineer",
+            "portfolio": {
+              "title": "Fullstack Software Engineer · Karakun AG",
+              "summary": "Webanwendungen mit Java und Spring Boot im Backend sowie React und TypeScript im Frontend."
+            },
             "__html": [
               "Karakun AG, 4051 Basel"
             ]
@@ -107,7 +116,8 @@
           "content": {
             "title": "Bachelorstudium Informatik",
             "__html": [
-              "Bachelor of Science in Informatik mit Spezialisierung in Design und Management (iCompetence) an der FHNW – Hochschule für angewandte Wissenschaften, Windisch, Schweiz"
+              "Bachelor of Science in Informatik mit Spezialisierung in Design und Management (iCompetence) an der FHNW – Hochschule für angewandte Wissenschaften, Windisch, Schweiz",
+              "Zusatznachweis International Track in Computer Science für mehr als 60 auf Englisch absolvierte Credits"
             ]
           }
         },
@@ -234,6 +244,7 @@
     },
     {
       "title": "Weiterbildungen und Zertifikate",
+      "portfolioSection": "learning",
       "entries": [
        {
           "title": "2026",
@@ -257,10 +268,13 @@
         {
           "title": "2026",
           "content": {
-            "title": "Banking & Finance Essentials (BFE) – CYP",
+            "title": "Banking & Finance Essentials, Basic Module – CYP",
+            "portfolio": {
+              "title": "Banking & Finance Essentials · CYP",
+              "summary": "Prüfung des Basic Module bestanden."
+            },
             "__html": [
-              "- Prüfung am 13.02.2026 bestanden",
-              "- Note: 5.0 / 80 %"
+              "Prüfung des Basic Module am 13.02.2026 bestanden."
             ]
           }
         },
@@ -279,9 +293,13 @@
         {
           "title": "2023",
           "content": {
-            "title": "Software Architektur (CPSAF iSAQB®)",
+            "title": "iSAQB® Certified Professional for Software Architecture – Foundation Level (CPSA-F)",
+            "portfolio": {
+              "title": "Softwarearchitektur · iSAQB® CPSA-F",
+              "summary": "Foundation-Level-Zertifizierung erworben (Certible)."
+            },
             "__html": [
-              "Workshop, Certified Professional for Software Architecture Foundation Level"
+              "Foundation-Level-Zertifizierung erworben. Zertifizierungsstelle: Certible."
             ]
           }
         },
@@ -380,11 +398,17 @@
     },
     {
       "title": "Projekte",
+      "portfolioSection": "projects",
       "entries": [
         {
           "title": "2025 - heute",
           "content": {
             "title": "Financial Messaging Interface – Dreyfus Söhne & Cie AG",
+            "portfolio": {
+              "title": "Financial Messaging · Dreyfus Söhne & Cie",
+              "summary": "Architektur entworfen und eine zentrale Anwendung zur Verarbeitung von Finanznachrichten mitentwickelt.",
+              "technologies": ["Java", "Spring Boot", "IBM MQ"]
+            },
             "__html": [
               "Neuentwicklung einer zentralen Anwendung für die Ein- und Ausgangskommunikation von Finanznachrichten",
               "Highlights:",
@@ -473,6 +497,11 @@
           "title": "2021 - 2023",
           "content": {
             "title": "ePlanung – Kanton Aargau",
+            "portfolio": {
+              "title": "ePlanung · Kanton Aargau",
+              "summary": "Die Frontend-Architektur für die Digitalisierung von Baueingaben entworfen.",
+              "technologies": ["React", "TypeScript", "Spring Boot"]
+            },
             "__html": [
               "Neuentwicklung der Applikation 'ePlanung' im Rahmen eines Digitalisierungsprojektes des Kantons Aargau",
               "Bis anhin wurden Baueingaben von Gemeinden und Kanton in Papierform verwaltet. Dies sollte nun digital erfolgen. Die Applikation digitalisiert den gesamten Workflow und vereinfacht die Arbeit",
@@ -530,6 +559,11 @@
           "title": "2020",
           "content": {
             "title": "Schweizerische Nationalbank, SNB",
+            "portfolio": {
+              "title": "Webkomponenten · Schweizerische Nationalbank",
+              "summary": "In einem Zweierteam einen Proof of Concept für Webkomponenten erarbeitet.",
+              "technologies": ["Angular", "Spring Boot"]
+            },
             "__html": [
               "Proof of Concept bezüglich der Erstellung von Webkomponenten mit verschiedenen Technologien. Teil eines 2-Personen-internen Teams für einen externen Kunden",
               "Technologien: Angular 9/10, Vaadin, Spring Boot, Node, Maven, Java 11, JavaScript"

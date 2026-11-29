@@ -1,47 +1,61 @@
-import {StyleSheet, Text, View} from "@react-pdf/renderer";
-import {Font, Size} from "./styles";
-import {Avatar} from "./Avatar";
-import React from "react";
+import React from 'react';
+import {StyleSheet, Text, View} from '@react-pdf/renderer';
+import {Avatar} from './Avatar';
+import {Color, Font, pageInset} from './styles';
 
 interface Props {
   image: string;
   title: string;
-  subtitle: string;
+  role?: string;
+  focus: string;
+  introduction: string;
 }
 
-export function Header(props: Props) {
-  const styles = getStyles(props);
+export function Header({image, title, role, focus, introduction}: Props) {
   return (
     <View style={styles.header}>
-      <Avatar image={props.image} size={94} border={0.5}/>
-      <View style={styles.headerDetails}>
-        <Text style={styles.title}>{props.title}</Text>
-        <Text style={styles.subtitle}>{props.subtitle}</Text>
+      <View style={styles.text}>
+        <Text style={styles.title}>{title}</Text>
+        {role && <Text style={styles.role}>{role}</Text>}
+        <Text style={styles.focus}>{focus}</Text>
+        <Text style={styles.introduction}>{introduction}</Text>
       </View>
+      <Avatar image={image}/>
     </View>
   );
 }
 
-function getStyles(props: Props) {
-  return StyleSheet.create({
-    header: {
-      display: 'flex',
-      flexDirection: 'row',
-      minHeight: '95px',
-      margin: '0 0 25px',
-    },
-    headerDetails: {
-      padding: '0 0 0 25px',
-      display: 'flex',
-      justifyContent: 'center',
-    },
-    title: {
-      fontFamily: Font.bold,
-      fontSize: Size.H1,
-      margin: '0 0 5px',
-    },
-    subtitle: {
-      fontSize: Size.H2,
-    },
-  });
-}
+const styles = StyleSheet.create({
+  header: {
+    backgroundColor: Color.paper,
+    padding: `45pt ${pageInset}pt 36pt`,
+    minHeight: 205,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 19,
+  },
+  text: {
+    flex: 1,
+    paddingTop: 5,
+  },
+  title: {
+    fontFamily: Font.bold,
+    fontSize: 32,
+    marginBottom: 9,
+  },
+  role: {
+    color: Color.accent,
+    fontFamily: Font.bold,
+    fontSize: 13,
+    marginBottom: 8,
+  },
+  focus: {
+    fontFamily: Font.bold,
+    fontSize: 15,
+    marginBottom: 5,
+  },
+  introduction: {
+    color: Color.muted,
+    fontSize: 11.25,
+  },
+});

@@ -1,49 +1,26 @@
 import {pdf} from "@react-pdf/renderer";
 import {MyDocument} from "../MyDocument";
-import {Lang, Language} from "../App";
+import {Language, LanguageCode} from "./language";
 import {CV} from "../types/types";
 
-export function downloadCV(cv: CV, avatar: string, selectedLanguage: Lang) {
-  return () => {
-    pdf(<MyDocument cv={cv} avatar={avatar} lang={selectedLanguage}/>)
-      .toBlob()
-      .then(blob => {
-        console.log('blob');
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = selectedLanguage.filename;
-        document.body.appendChild(a);
-        a.click();
-        window.URL.revokeObjectURL(url);
-      });
-  };
+export async function downloadCV(cv: CV, avatar: string, language: LanguageCode) {
+  saveDownload(await renderCompactCV(cv, avatar, language), Language[language].filename);
 }
 
-export function from(o: any): string {
-  return JSON.stringify(o);
+export function renderCompactCV(cv: CV, avatar: string, language: LanguageCode) {
+  return pdf(<MyDocument cv={cv} avatar={avatar} language={language}/>).toBlob();
 }
 
-interface LocationMap {
-  [key: string]: string;
-}
-
-function useLocation(): LocationMap {
-  return window.location.search
-    .split(/[?&]/)
-    .reduce((m, c) => {
-      const [key, value] = c.split('=');
-      if (key) {
-        return Object.assign(m, {[key]: value});
-      }
-      return m;
-    }, {});
-}
-
-export function useLanguageLocation(lang: Lang) {
-  const map = useLocation();
-  if (map.l) {
-    return Language[map.l.toUpperCase()] || lang;
+export function saveDownload(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  try {
+    link.click();
+  } finally {
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  return lang;
 }

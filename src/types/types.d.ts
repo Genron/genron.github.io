@@ -7,6 +7,7 @@ export interface CV {
 export interface Category {
   title: string;
   entries: CategoryEntry[];
+  portfolioSection?: string;
 }
 
 export interface CategoryEntry {
@@ -17,6 +18,11 @@ export interface CategoryEntry {
 export interface CategoryEntryContent {
   title?: string;
   __html: string[];
+  portfolio?: {
+    title: string;
+    summary: string;
+    technologies?: string[];
+  };
 }
 
 export interface CV_gen {
