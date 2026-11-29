@@ -86,6 +86,7 @@
             },
             "__html": [
               "Dreyfus Söhne & Cie AG, Banquiers, Basel",
+              "Entwarf die Gesamtarchitektur des Financial Messaging Interface und übernahm die Projektleitung.",
               "",
               "- Entwicklung und Wartung von Java-Applikationen mit JavaFX und Swing",
               "- Refactoring historisch gewachsener Legacy-Systeme und Batch-Prozesse",
@@ -93,8 +94,7 @@
               "- Spring Integration und IBM MQ im Messaging- und Integrationsumfeld",
               "- H2 Database, SQL und Hibernate 7",
               "- Automatisierte Tests, ArchUnit, Jenkins, SonarQube und Docker",
-              "- Arbeit mit Finanznachrichten im SWIFT- und SIX-Umfeld",
-              "- Übernahme einer kombinierten Architekt- und Projektleiterrolle in einem Greenfield-Projekt"
+              "- Arbeit mit Finanznachrichten im SWIFT- und SIX-Umfeld"
             ]
           }
         },
