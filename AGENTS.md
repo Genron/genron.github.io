@@ -18,6 +18,8 @@ Dieses Repository ist das öffentliche Portfolio von Marco Sanfratello. Es verwa
 - Halte dich an die SOLID-Prinzipien. Richte Verantwortlichkeiten und Schnittstellen an der jeweiligen Aufgabe aus.
 - Folge stets den bestehenden Konventionen des Repositories und den Konventionen der eingesetzten Technologien.
 - Nutze nach Möglichkeit die eingebauten Funktionen und APIs der jeweiligen Technologie. Entwickle eine eigene Lösung, wenn diese Funktionen die Anforderungen nicht abdecken.
+- Frage Marco vor dem Hinzufügen jeder neuen Abhängigkeit und warte auf seine Zustimmung.
+- Definiere Styles in separaten Style-Dateien. Lege Styles nur im Notfall direkt in React-Komponenten fest, wenn sich die Anforderung mit einer separaten Style-Datei nicht umsetzen lässt.
 
 ## Features
 
