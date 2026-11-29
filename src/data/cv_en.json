@@ -3,22 +3,25 @@
   "subtitle": "Senior Software Engineer / Fullstack Software Engineer",
   "categories": [
     {
-      "title": "Personal Information",
+      "title": "Personal Details",
       "entries": [
         {
           "title": "Profile",
           "content": {
             "__html": [
-              "As a Senior Software Engineer specializing in Java, Spring, and React, I combine technical depth with a strong enthusiasm for solving complex problems.",
-              "Over the past years, I have developed significantly both professionally and personally and have increasingly taken on responsibility for architecture, technical decisions, and the implementation of demanding projects.",
+              "As a Senior Software Engineer specialising in Java, Spring and React, I combine technical depth with a strong enthusiasm for complex problems.",
+              "Over the past few years, I have developed considerably both professionally and personally, taking on increasing responsibility for architecture, technical decisions and the implementation of challenging projects.",
               "",
-              "My particular strength lies in independently solving complex tasks. I consider it important not only to functionally enhance existing systems, but also to make them maintainable, testable, and understandable in the long term.",
-              "This ranges from the gradual modernization of historically grown legacy applications to the independent design and implementation of greenfield solutions.",
+              "My particular strength lies in working independently on complex tasks. I consider it important not only to extend the functionality of existing systems but also to make them maintainable, testable and understandable in the long term.",
+              "This ranges from the gradual modernisation of historically evolved legacy applications to the independent design and implementation of greenfield solutions.",
               "",
-              "In addition to software development, I am increasingly interested in software architecture and technical leadership. As part of a greenfield project, I have already designed the overall architecture and taken on a combined architect and project manager role.",
+              "Alongside my work as a developer, I am increasingly interested in software architecture and technical leadership. In a greenfield project, I have already designed the overall architecture and taken on a combined architect and project lead role.",
               "",
-              "Teamwork and technical exchange are important to me. I actively participate in developer events and share knowledge on topics such as architecture, testability, and the tools used.",
-              "I follow new technologies and developments with great interest, particularly in the area of AI-assisted software development, and use AI deliberately as a supporting tool."
+              "Teamwork and technical exchange are important to me. I actively participate in developer events and share knowledge on topics such as architecture, testability and the tools we use.",
+              "I follow new technologies and developments with great interest, particularly in AI-assisted software development, and deliberately use AI as a supporting tool.",
+              "",
+              "Thanks to my ability to grasp new concepts quickly, I can understand and tackle complex tasks rapidly. A positive team atmosphere is a key success factor for me and enables me to develop continuously through collaboration. Merge requests, retrospectives and occasional team events are therefore important to me.",
+              "At Karakun, working on different projects with various technology stacks enabled me to gain considerable experience in a short time. As a result, I am adaptable to new technologies and projects, versatile and open to new challenges."
             ]
           }
         },
@@ -26,7 +29,7 @@
           "title": "Date of Birth",
           "content": {
             "__html": [
-              "14.09.1994"
+              "14 September 1994"
             ]
           }
         },
@@ -42,7 +45,7 @@
           "title": "Languages",
           "content": {
             "__html": [
-              "- German (native)",
+              "- German (native language)",
               "- English (fluent)",
               "- Japanese (A1)",
               "- Italian (A1)"
@@ -54,7 +57,7 @@
           "content": {
             "__html": [
               "- Swimming, jogging, hiking",
-              "- Board and video games",
+              "- Board games and video games",
               "- Drawing"
             ]
           }
@@ -63,30 +66,30 @@
           "title": "References",
           "content": {
             "__html": [
-              "Available upon request"
+              "Available on request"
             ]
           }
         }
       ]
     },
     {
-      "title": "Professional Experience",
+      "title": "Career History",
       "entries": [
         {
-          "title": "04/2025 - present",
+          "title": "04/2025 - Present",
           "content": {
             "title": "Senior Software Engineer",
             "__html": [
               "Dreyfus Söhne & Cie AG, Banquiers, Basel",
               "",
               "- Development and maintenance of Java applications using JavaFX and Swing",
-              "- Refactoring of historically grown legacy systems and batch processes",
+              "- Refactoring historically evolved legacy systems and batch processes",
               "- Development of Spring and Spring Boot applications",
-              "- Spring Integration and IBM MQ in messaging and integration environments",
-              "- H2 Database, SQL, and Hibernate 7",
-              "- Automated testing, ArchUnit, Jenkins, SonarQube, and Docker",
-              "- Work with financial messaging in the SWIFT and SIX environments",
-              "- Took on a combined architect and project manager role in a greenfield project"
+              "- Spring Integration and IBM MQ in messaging and integration",
+              "- H2 Database, SQL and Hibernate 7",
+              "- Automated tests, ArchUnit, Jenkins, SonarQube and Docker",
+              "- Working with financial messages in the SWIFT and SIX environments",
+              "- Taking on a combined architect and project lead role in a greenfield project"
             ]
           }
         },
@@ -97,31 +100,41 @@
             "__html": [
               "Dreyfus Söhne & Cie AG, Banquiers, Basel",
               "- Independent maintenance and further development of internal banking applications",
-              "- Work with legacy applications",
+              "- Working with legacy applications",
               "- Development and maintenance of batch jobs",
               "- Extension of existing database structures",
-              "- Requirements engineering and collaboration with business specialists",
+              "- Requirements engineering and collaboration with domain specialists",
               "- Migrations and version upgrades",
-              "- Role as an external Fullstack Engineer within the internal banking development team"
+              "- Role as an external Fullstack Engineer in the bank’s internal development team",
+              "- Client assignment as an external employee"
+            ]
+          }
+        },
+        {
+          "title": "03/2019 - 01/2025",
+          "content": {
+            "title": "Fullstack Software Engineer",
+            "__html": [
+              "Karakun AG, 4051 Basel"
             ]
           }
         },
         {
           "title": "2015 - 2019",
           "content": {
-            "title": "Bachelor's Degree in Computer Science",
+            "title": "Bachelor’s Degree in Computer Science",
             "__html": [
-              "Bachelor of Science in Computer Science with a specialization in Design and Management (iCompetence) at FHNW – University of Applied Sciences and Arts Northwestern Switzerland, Windisch, Switzerland"
+              "Bachelor of Science in Computer Science with a specialisation in Design and Management (iCompetence) at FHNW – University of Applied Sciences and Arts Northwestern Switzerland, Windisch, Switzerland"
             ]
           }
         },
         {
-          "title": "before 2015",
+          "title": "Before 2015",
           "content": {
             "title": "Secondary Education and Initial Vocational Training",
             "__html": [
-              "- Apprenticeship as a Polymechanic EFZ",
-              "- District school diploma"
+              "- Vocational training as a polymechanic (Swiss Federal Certificate of Competence, EFZ)",
+              "- District school qualification (Bezirksschule)"
             ]
           }
         }
@@ -142,7 +155,7 @@
           "title": "Backend and Frameworks",
           "content": {
             "__html": [
-              "Spring, Spring Boot, Spring Integration, Hibernate 7, Spring MVC, Node.js / Express"
+              "Spring, Spring Boot, Spring Integration, Hibernate 7, Spring MVC, Node.js / Express, Grails"
             ]
           }
         },
@@ -198,7 +211,7 @@
           "title": "Build, CI and DevOps",
           "content": {
             "__html": [
-              "Jenkins, Docker, Maven, Gradle"
+              "Jenkins, Docker, Maven, Gradle, NPM"
             ]
           }
         },
@@ -211,7 +224,7 @@
           }
         },
         {
-          "title": "AI and Data Processing",
+          "title": "AI and Data Processing (Big Data)",
           "content": {
             "__html": [
               "Machine Learning, Elasticsearch, ChatGPT"
@@ -222,7 +235,7 @@
           "title": "Design and Other Tools",
           "content": {
             "__html": [
-              "Figma, Adobe XD, Illustrator, InDesign, Photoshop, Blender, Unity, AsciiDoctor"
+              "Figma, Adobe XD, Illustrator, InDesign, Photoshop, Blender, Unity, AsciiDoctor, IntelliJ IDEA, Eclipse"
             ]
           }
         },
@@ -230,7 +243,7 @@
           "title": "Processes and Engineering Practices",
           "content": {
             "__html": [
-              "Agile Software Development, Scrum, Kanban, Scrumban, RUP, DevOps, TDD, Use Cases, UI Prototyping, User Experience Design, Personas, Visual Design, Style Guides, Usability Testing, Interviews, Interaction Design, Merge Requests, Code Reviews, CI"
+              "Agile Software Development, Scrum, Kanban, Scrumban, RUP, DevOps, TDD, Use Cases, UI Prototyping, User Experience Design, Personas, Visual Design, Styleguides, Usability Testing, Interviews, Interaction Design, Merge Requests, Code Reviews, CI"
             ]
           }
         }
@@ -244,7 +257,7 @@
           "content": {
             "title": "Banking & Finance Essentials (BFE) – CYP",
             "__html": [
-              "- Passed the exam on 13.02.2026",
+              "- Passed the examination on 13 February 2026",
               "- Grade: 5.0 / 80%"
             ]
           }
@@ -252,10 +265,10 @@
         {
           "title": "2024",
           "content": {
-            "title": "Software Architecture in Focus",
+            "title": "Focus on Software Architecture",
             "__html": [
-              "- In-depth study of layered, onion, and hexagonal architectures",
-              "- Comparison of the advantages and disadvantages of different architectural approaches and their suitable areas of application",
+              "- In-depth study of layered, onion and hexagonal architectures",
+              "- Comparison of the advantages and disadvantages of different architectural approaches and suitable use cases",
               "- Use of ArchUnit to enforce architectural decisions",
               "- CodeCamp project, internal training (Karakun AG)"
             ]
@@ -311,7 +324,7 @@
           "content": {
             "title": "TestFX",
             "__html": [
-              "Workshop, participation in the JavaFX Days"
+              "Workshop, attendance at JavaFX Days"
             ]
           }
         },
@@ -320,7 +333,7 @@
           "content": {
             "title": "Gluon",
             "__html": [
-              "Workshop, participation in the JavaFX Days"
+              "Workshop, attendance at JavaFX Days"
             ]
           }
         },
@@ -330,7 +343,7 @@
             "title": "Devoxx",
             "__html": [
               "- Attendance at Devoxx in Belgium",
-              "- Attendance at Devoxx in Oslo, 14–19.09.2026",
+              "- Attendance at Devoxx in Oslo, 14–19 September 2026",
               "- Workshop: “Vibe Coding with AI”"
             ]
           }
@@ -341,7 +354,7 @@
       "title": "Presentations",
       "entries": [
         {
-          "title": "2025 - present",
+          "title": "2025 - Present",
           "content": {
             "title": "Developer Get-together",
             "__html": [
@@ -356,7 +369,7 @@
             "title": "WorkbenchFX",
             "__html": [
               "Introduction to WorkbenchFX with an additional workshop",
-              "Biannual guest lecture at FHNW",
+              "Guest lecture at FHNW every six months",
               "<a href='https://github.com/dlsc-software-consulting-gmbh/WorkbenchFX'>WorkbenchFX</a>"
             ]
           }
@@ -378,43 +391,43 @@
       "title": "Projects",
       "entries": [
         {
-          "title": "2025 - present",
+          "title": "2025 - Present",
           "content": {
             "title": "Financial Messaging Interface – Dreyfus Söhne & Cie AG",
             "__html": [
-              "Development of a central application for the incoming and outgoing communication of financial messages",
+              "Development of a new central application for inbound and outbound financial messaging",
               "Highlights:",
-              "- Independent design of the overall architecture and assumption of the architect and project manager role",
+              "- Independent design of the overall architecture and assumption of the architect and project lead roles",
               "- Development of a Spring Boot application using Spring Integration and IBM MQ to process various message types, including ISO 20022 and MT",
               "- Design of a flexible abstraction layer for an external integration",
-              "- Architectural and automated testing with ArchUnit, Jenkins, and SonarQube",
-              "Role: Senior Software Engineer, Architect, and Project Manager",
+              "- Architecture tests and automated tests using ArchUnit, Jenkins and SonarQube",
+              "Role: Senior Software Engineer, Architect and Project Lead",
               "Technologies: Java, Spring Boot, Spring Integration, IBM MQ, Hibernate 7, H2, Docker, Jenkins, ArchUnit, SonarQube"
             ]
           }
         },
         {
-          "title": "2025 - present",
+          "title": "2025 - Present",
           "content": {
             "title": "MROS – Dreyfus Söhne & Cie AG",
             "__html": [
-              "Further development and modernization of a historically grown legacy application in the area of money laundering reports",
+              "Further development and modernisation of a historically evolved legacy application for money laundering reports",
               "Highlights:",
               "- Refactoring and safeguarding existing functionality through tests",
               "- Validation of generated XML documents against XSD schemas and analysis of existing SQL queries and data flows",
               "- Further development and maintenance of batch processes",
-              "- Simplification of historically grown DTO and mapping structures",
+              "- Simplification of historically evolved DTO and mapping structures",
               "Role: Senior Software Engineer",
               "Technologies: Java, JavaFX, Swing, H2, SQL, Hibernate 7, XML, XSD"
             ]
           }
         },
         {
-          "title": "2025 - present",
+          "title": "2025 - Present",
           "content": {
             "title": "Integration Layer – Dreyfus Söhne & Cie AG",
             "__html": [
-              "Work on an ongoing integration project in the area of system and security integration",
+              "Contribution to an ongoing integration project in the area of system and security integration",
               "Role: Senior Software Engineer",
               "Technologies: Java, Spring"
             ]
@@ -427,12 +440,12 @@
             "__html": [
               "Independent maintenance and further development of internal banking applications",
               "Highlights:",
-              "- Work with legacy applications",
-              "- Development of batch jobs",
-              "- Extension of existing database structures",
-              "- Requirements engineering and collaboration with business specialists",
+              "- Working with legacy applications",
+              "- Writing batch jobs",
+              "- Extending existing database structures",
+              "- Requirements engineering and collaboration with domain specialists",
               "- Migrations and version upgrades",
-              "Role: Support of the internal banking team as an external employee (Fullstack)",
+              "Role: Supporting the bank’s internal team as an external employee (Fullstack)",
               "Technologies: JavaFX, Swing, IBM DB2"
             ]
           }
@@ -442,11 +455,12 @@
           "content": {
             "title": "eMWA – Canton of Aargau",
             "__html": [
-              "Development of the 'Elektronische Mehrwertabgabe' application as part of a digitalization project for the Canton of Aargau",
+              "Development of the new 'Elektronische Mehrwertabgabe' (electronic planning value levy) application as part of a digitalisation project for the Canton of Aargau",
               "Highlights:",
               "- Independent design and implementation of the module for communication with an external interface",
-              "- Familiarization with a new API",
-              "Role: Support of the development team as a Backend Engineer",
+              "- The external interface is called iGeko.",
+              "- Familiarisation with a new API",
+              "Role: Supporting the development team as a Backend Engineer",
               "Technologies: React, Spring/Spring Boot, PostgreSQL, Docker, TypeScript, Java"
             ]
           }
@@ -456,10 +470,10 @@
           "content": {
             "title": "BamoWeb – Canton of Aargau",
             "__html": [
-              "Development of the 'BamoWeb' application as part of a digitalization project for the Canton of Aargau",
+              "Development of the new 'BamoWeb' application as part of a digitalisation project for the Canton of Aargau",
               "Highlights:",
-              "- Quickly became familiar with the existing project so that the project could be completed",
-              "Role: Support in completing the project as part of the development team (Fullstack Engineer)",
+              "- Quickly becoming familiar with the existing project so that it could be completed",
+              "Role: Supporting project completion as part of the development team (Fullstack Engineer)",
               "Technologies: React, Spring/Spring Boot, Docker, Microsoft SQL Server, TypeScript, Java"
             ]
           }
@@ -469,12 +483,12 @@
           "content": {
             "title": "ePlanung – Canton of Aargau",
             "__html": [
-              "Development of the 'ePlanung' application as part of a digitalization project for the Canton of Aargau",
-              "Previously, building applications from municipalities and the canton were managed on paper. The goal was to digitize this process. The application digitizes the entire workflow and simplifies the work.",
+              "Development of the new 'ePlanung' application as part of a digitalisation project for the Canton of Aargau",
+              "Previously, building applications were managed on paper by municipalities and the canton. This was to be digitalised. The application digitalises the entire workflow and simplifies the work.",
               "Highlights:",
               "- Independent design of the frontend architecture",
-              "- Played a key role with a high level of responsibility as part of a 2-person team",
-              "Role: Lead Frontend Engineer as part of a 2-person team",
+              "- As part of a two-person team, I played a key role with considerable responsibility",
+              "Role: Lead Frontend Engineer as part of a two-person team",
               "Technologies: React, Spring/Spring Boot, MongoDB, Docker, TypeScript, Java"
             ]
           }
@@ -484,13 +498,14 @@
           "content": {
             "title": "PharmaTalent.AI",
             "__html": [
-              "Proof of concept for a new application",
-              "The goal was to enable users to quickly and efficiently filter medical articles from a comprehensive data source. Karakun's HIBU software and an external API were used for this purpose.",
+              "Proof of concept for the development of a new application",
+              "The goal was to filter medical articles quickly and efficiently from a comprehensive data source. Karakun’s HIBU software and an external API were used for this purpose.",
+              "The external API supplied the required data.",
               "Highlights:",
-              "- Working with large datasets on the web",
-              "- Familiarization with and integration of a new API",
-              "Role: Fullstack Engineer with responsibility for the frontend as part of a 2-person team",
-              "Technologies: React, Spring/Spring Boot, HIBU (product by Karakun AG)"
+              "- Working with large datasets over the web",
+              "- Familiarisation with and integration of a new API",
+              "Role: Fullstack Engineer responsible for the frontend as part of a two-person team",
+              "Technologies: React, Spring/Spring Boot, HIBU (product of Karakun AG)"
             ]
           }
         },
@@ -500,12 +515,13 @@
             "title": "CVS engineering GmbH",
             "__html": [
               "Automatic classification and extraction of text content from invoices",
+              "The goal was to reduce repetitive manual work by also automatically classifying and extracting textual information from order confirmations.",
               "Highlights:",
               "- New scripting language",
-              "- Rule-based recognition, classification, and extraction of information from a document",
+              "- Rule-based detection, classification and extraction of information from a document",
               "- Table recognition",
               "Role: Part of the development team as a Backend Engineer",
-              "Technologies: Spring/Spring Boot, Apache UIMA, HIBU (product by Karakun AG)"
+              "Technologies: Spring/Spring Boot, Apache UIMA, HIBU (product of Karakun AG)"
             ]
           }
         },
@@ -514,7 +530,7 @@
           "content": {
             "title": "Sprouts GmbH",
             "__html": [
-              "Maintenance and migration of an existing external application. Part of an internal team for an external customer",
+              "Maintenance and migration of an existing external application. Part of an internal team working for an external client.",
               "Technologies: Docker, Vaadin, JavaFX, GitHub"
             ]
           }
@@ -524,7 +540,7 @@
           "content": {
             "title": "Swiss National Bank, SNB",
             "__html": [
-              "Proof of concept for creating web components using different technologies. Part of a 2-person internal team for an external customer",
+              "Proof of concept for creating web components using various technologies. Part of a two-person internal team working for an external client.",
               "Technologies: Angular 9/10, Vaadin, Spring Boot, Node, Maven, Java 11, JavaScript"
             ]
           }
@@ -534,8 +550,8 @@
           "content": {
             "title": "Covalo – Clariant",
             "__html": [
-              "Development of a new application. Part of an internal team for an external customer",
-              "Technologies: React, Spring Boot, CSS/SASS/LESS, TypeScript, JavaScript, Java, Docker, Elasticsearch, JUnit, HIBU (product by Karakun AG), Thymeleaf, OpenID Connect, Spring Security",
+              "Development of a new application. Part of an internal team working for an external client.",
+              "Technologies: React, Spring Boot, CSS/SASS/LESS, TypeScript, JavaScript, Java, Docker, Elasticsearch, JUnit, HIBU (product of Karakun AG), Thymeleaf, OpenID Connect, Spring Security",
               "<a href='https://covalo.com/'>covalo.com</a>"
             ]
           }
@@ -545,7 +561,7 @@
           "content": {
             "title": "Bachelor Thesis: WorkbenchFX – FHNW",
             "__html": [
-              "Development of an open-source RCP framework for creating modular JavaFX applications",
+              "Development of an open-source RCP framework for easily creating modular JavaFX applications",
               "Technologies: Java 8, JavaFX, Maven, GitHub, Travis CI, JUnit, Mockito, TestFX, Spock, Groovy, AsciiDoctor, Log4j, Material Design, SCSS",
               "<a href='https://github.com/dlsc-software-consulting-gmbh/WorkbenchFX'>WorkbenchFX</a>"
             ]
@@ -556,7 +572,7 @@
           "content": {
             "title": "Project 5: PreferencesFX – FHNW",
             "__html": [
-              "Development of an open-source JavaFX library for creating settings dialogs",
+              "Development of an open-source JavaFX library for easily creating preferences dialogs",
               "Technologies: Java 8, JavaFX, Gradle, Maven, GitHub, Travis CI, JUnit, Mockito, AsciiDoctor, Log4j",
               "<a href='https://github.com/dlsc-software-consulting-gmbh/PreferencesFX'>PreferencesFX</a>"
             ]
