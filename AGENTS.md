@@ -10,6 +10,7 @@ Dieses Repository ist das öffentliche Portfolio von Marco Sanfratello. Es verwa
 2. Stelle gezielte Rückfragen, solange du dir weniger als 95 % sicher bist, dass du die Aufgabe richtig verstanden hast. Passe den Plan anhand der Antworten an.
 3. Beginne erst mit der Umsetzung, wenn der Plan steht und du dir zu mindestens 95 % sicher bist, dass du die Aufgabe richtig verstanden hast.
 4. Prüfe das Ergebnis nach der Umsetzung gegen den Plan. Wenn es vom Plan abweicht oder ein Prüfkriterium offenbleibt, arbeite nach und prüfe erneut. Wiederhole das, bis der Plan erfüllt ist.
+5. Führe vor jedem Commit `npm run build` aus. Committe erst, wenn der Build erfolgreich war.
 
 ## Entwicklungsprinzipien
 
