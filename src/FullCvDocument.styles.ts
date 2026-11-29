@@ -48,6 +48,26 @@ export const fullCvStyles = StyleSheet.create({
     color: Color.muted,
     lineHeight: 1.35,
   },
+  bulletRow: {
+    marginLeft: 4,
+    flexDirection: 'row',
+    gap: 5,
+  },
+  bulletMarker: {
+    color: Color.muted,
+    lineHeight: 1.35,
+  },
+  bulletText: {
+    flex: 1,
+    color: Color.muted,
+    lineHeight: 1.35,
+  },
+  projectDetails: {
+    marginTop: 4,
+  },
+  detailLabel: {
+    fontFamily: Font.bold,
+  },
   link: {
     color: Color.accent,
     lineHeight: 1.35,

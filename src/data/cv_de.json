@@ -9,19 +9,9 @@
           "title": "Kurzprofil",
           "content": {
             "__html": [
-              "Als Senior Software Engineer mit Schwerpunkt Java, Spring und React verbinde ich technische Tiefe mit einer ausgeprägten Freude an komplexen Problemstellungen.",
-              "In den vergangenen Jahren habe ich mich sowohl fachlich als auch persönlich stark weiterentwickelt und zunehmend Verantwortung für Architektur, technische Entscheidungen und die Umsetzung anspruchsvoller Projekte übernommen.",
-              "",
-              "Meine besondere Stärke liegt in der selbständigen Bearbeitung komplexer Aufgaben. Dabei ist mir wichtig, bestehende Systeme nicht nur funktional weiterzuentwickeln, sondern auch langfristig wartbar, testbar und verständlich zu gestalten.",
-              "Dies reicht von der schrittweisen Modernisierung historisch gewachsener Legacy-Applikationen bis zur eigenständigen Konzeption und Umsetzung von Greenfield-Lösungen.",
-              "",
-              "Neben meiner Tätigkeit als Entwickler interessieren mich zunehmend Softwarearchitektur und technische Führung. Im Rahmen eines Greenfield-Projekts habe ich bereits die Gesamtarchitektur ausgearbeitet und eine kombinierte Architekt- und Projektleiterrolle übernommen.",
-              "",
-              "Teamarbeit und technischer Austausch sind mir wichtig. Ich engagiere mich aktiv in Entwicklerveranstaltungen und teile Wissen beispielsweise zu Architektur, Testbarkeit und eingesetzten Werkzeugen.",
-              "Neue Technologien und Entwicklungen, insbesondere im Bereich AI-assisted Software Development, beobachte ich mit grossem Interesse und setze KI bewusst als unterstützendes Werkzeug ein.",
-              "",
-              "Dank meiner guten Auffassungsgabe kann ich komplexe Aufgaben schnell erfassen und bearbeiten. Eine gute Teamatmosphäre ist für mich ein wesentlicher Erfolgsfaktor und ermöglicht mir, mich durch Zusammenarbeit kontinuierlich weiterzuentwickeln. Merge Requests, Retrospektiven und gelegentliche Teamevents sind mir deshalb wichtig.",
-              "Bei Karakun habe ich durch die Mitarbeit an unterschiedlichen Projekten mit verschiedenen Technologiestacks in kurzer Zeit viel Erfahrung gesammelt. Dadurch bin ich flexibel gegenüber neuen Technologien und Projekten, vielseitig einsetzbar und offen für neue Herausforderungen."
+              "Ich entwickle Bankanwendungen für den Austausch von Finanznachrichten.",
+              "Bestehende Systeme modernisiere ich schrittweise und sichere Änderungen durch automatisierte Tests ab.",
+              "Bei Neuentwicklungen übernehme ich Verantwortung für Architektur und Umsetzung."
             ]
           }
         },
@@ -86,6 +76,7 @@
             },
             "__html": [
               "Dreyfus Söhne & Cie AG, Banquiers, Basel",
+              "Entwarf die Gesamtarchitektur des Financial Messaging Interface und übernahm die Projektleitung.",
               "",
               "- Entwicklung und Wartung von Java-Applikationen mit JavaFX und Swing",
               "- Refactoring historisch gewachsener Legacy-Systeme und Batch-Prozesse",
@@ -93,8 +84,7 @@
               "- Spring Integration und IBM MQ im Messaging- und Integrationsumfeld",
               "- H2 Database, SQL und Hibernate 7",
               "- Automatisierte Tests, ArchUnit, Jenkins, SonarQube und Docker",
-              "- Arbeit mit Finanznachrichten im SWIFT- und SIX-Umfeld",
-              "- Übernahme einer kombinierten Architekt- und Projektleiterrolle in einem Greenfield-Projekt"
+              "- Arbeit mit Finanznachrichten im SWIFT- und SIX-Umfeld"
             ]
           }
         },
@@ -107,10 +97,18 @@
               "summary": "Webanwendungen mit Java und Spring Boot im Backend sowie React und TypeScript im Frontend."
             },
             "__html": [
-              "Karakun AG, 4051 Basel"
+              "Karakun AG, 4051 Basel",
+              "Entwickelte Webanwendungen mit Java und Spring Boot sowie React und TypeScript.",
+              "Entwarf die Frontend-Architektur für ePlanung."
             ]
           }
-        },
+        }
+      ]
+    },
+    {
+      "title": "Ausbildung",
+      "portfolioSection": "education",
+      "entries": [
         {
           "title": "2015 - 2019",
           "content": {

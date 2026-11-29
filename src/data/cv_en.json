@@ -9,19 +9,9 @@
           "title": "Profile",
           "content": {
             "__html": [
-              "As a Senior Software Engineer specialising in Java, Spring and React, I combine technical depth with a strong enthusiasm for complex problems.",
-              "Over the past few years, I have developed considerably both professionally and personally, taking on increasing responsibility for architecture, technical decisions and the implementation of challenging projects.",
-              "",
-              "My particular strength lies in working independently on complex tasks. I consider it important not only to extend the functionality of existing systems but also to make them maintainable, testable and understandable in the long term.",
-              "This ranges from the gradual modernisation of historically evolved legacy applications to the independent design and implementation of greenfield solutions.",
-              "",
-              "Alongside my work as a developer, I am increasingly interested in software architecture and technical leadership. In a greenfield project, I have already designed the overall architecture and taken on a combined architect and project lead role.",
-              "",
-              "Teamwork and technical exchange are important to me. I actively participate in developer events and share knowledge on topics such as architecture, testability and the tools we use.",
-              "I follow new technologies and developments with great interest, particularly in AI-assisted software development, and deliberately use AI as a supporting tool.",
-              "",
-              "Thanks to my ability to grasp new concepts quickly, I can understand and tackle complex tasks rapidly. A positive team atmosphere is a key success factor for me and enables me to develop continuously through collaboration. Merge requests, retrospectives and occasional team events are therefore important to me.",
-              "At Karakun, working on different projects with various technology stacks enabled me to gain considerable experience in a short time. As a result, I am adaptable to new technologies and projects, versatile and open to new challenges."
+              "I build banking applications that exchange financial messages.",
+              "I modernise existing systems incrementally and use automated tests to safeguard changes.",
+              "For new applications, I take responsibility for architecture and delivery."
             ]
           }
         },
@@ -86,6 +76,7 @@
             },
             "__html": [
               "Dreyfus Söhne & Cie AG, Banquiers, Basel",
+              "Designed the overall architecture of the Financial Messaging Interface and led the project.",
               "",
               "- Development and maintenance of Java applications using JavaFX and Swing",
               "- Refactoring historically evolved legacy systems and batch processes",
@@ -93,8 +84,7 @@
               "- Spring Integration and IBM MQ in messaging and integration",
               "- H2 Database, SQL and Hibernate 7",
               "- Automated tests, ArchUnit, Jenkins, SonarQube and Docker",
-              "- Working with financial messages in the SWIFT and SIX environments",
-              "- Taking on a combined architect and project lead role in a greenfield project"
+              "- Working with financial messages in the SWIFT and SIX environments"
             ]
           }
         },
@@ -107,10 +97,18 @@
               "summary": "Web applications using Java and Spring Boot on the backend and React and TypeScript on the frontend."
             },
             "__html": [
-              "Karakun AG, 4051 Basel"
+              "Karakun AG, 4051 Basel",
+              "Developed web applications with Java and Spring Boot as well as React and TypeScript.",
+              "Designed the frontend architecture for ePlanung."
             ]
           }
-        },
+        }
+      ]
+    },
+    {
+      "title": "Education",
+      "portfolioSection": "education",
+      "entries": [
         {
           "title": "2015 - 2019",
           "content": {

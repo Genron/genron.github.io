@@ -33,8 +33,10 @@ interface DocumentProps {
 export function MyDocument({avatar, cv, language}: DocumentProps) {
   const copy = compactCvCopy[language];
   const profile = portfolioProfile[language];
-  const [current, previous, degree] = cv.categories
+  const [current, previous, careerDegree] = cv.categories
     .find(category => category.portfolioSection === 'career')?.entries ?? [];
+  const degree = cv.categories.find(category => category.portfolioSection === 'education')?.entries[0]
+    ?? careerDegree;
   const [messaging, ePlanning, webComponents] = cv.categories
     .find(category => category.portfolioSection === 'projects')?.entries
     .filter(entry => entry.content.portfolio) ?? [];
