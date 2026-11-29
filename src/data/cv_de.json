@@ -48,7 +48,7 @@
               "- Deutsch (Muttersprache)",
               "- Englisch (fliessend)",
               "- Japanisch (A1)",
-              "- Italienisch (A1)"
+              "- Italienisch (lernend)"
             ]
           }
         },
@@ -90,23 +90,6 @@
               "- Automatisierte Tests, ArchUnit, Jenkins, SonarQube und Docker",
               "- Arbeit mit Finanznachrichten im SWIFT- und SIX-Umfeld",
               "- Übernahme einer kombinierten Architekt- und Projektleiterrolle in einem Greenfield-Projekt"
-            ]
-          }
-        },
-        {
-          "title": "2023 - 2024",
-          "content": {
-            "title": "Fullstack Software Engineer",
-            "__html": [
-              "Dreyfus Söhne & Cie AG, Banquiers, Basel",
-              "- Selbständige Wartung und Weiterentwicklung bankeninterner Applikationen",
-              "- Arbeit mit Legacy-Applikationen",
-              "- Entwicklung und Wartung von Batch-Jobs",
-              "- Erweiterung bestehender Datenbankstrukturen",
-              "- Requirements Engineering und Zusammenarbeit mit Fachpersonen",
-              "- Migrationen und Versionsupgrades",
-              "- Rolle als externer Fullstack Engineer im bankeninternen Entwicklungsteam",
-              "- Kundenmandat als externer Mitarbeiter"
             ]
           }
         },
@@ -252,6 +235,25 @@
     {
       "title": "Weiterbildungen und Zertifikate",
       "entries": [
+       {
+          "title": "2026",
+          "content": {
+            "title": "NDC Oslo",
+            "__html": [
+              "- Besuch der NDC in Oslo, Herbst 2026",
+              "- Workshop: „Vibe Coding with AI“"
+            ]
+          }
+        },
+        {
+          "title": "2026",
+          "content": {
+            "title": "Devoxx Belgium",
+            "__html": [
+              "- Besuch der Devoxx in Belgien, Frühling 2026"
+            ]
+          }
+        },
         {
           "title": "2026",
           "content": {
@@ -334,17 +336,6 @@
             "title": "Gluon",
             "__html": [
               "Workshop, Teilnahme an den JavaFX Days"
-            ]
-          }
-        },
-        {
-          "title": "2026",
-          "content": {
-            "title": "Devoxx",
-            "__html": [
-              "- Besuch der Devoxx in Belgien",
-              "- Besuch der Devoxx in Oslo, 14.–19.09.2026",
-              "- Workshop: „Vibe Coding with AI“"
             ]
           }
         }
@@ -551,8 +542,7 @@
             "title": "Covalo – Clariant",
             "__html": [
               "Neuentwicklung einer Applikation. Teil eines internen Teams für einen externen Kunden",
-              "Technologien: React, Spring Boot, CSS/SASS/LESS, TypeScript, JavaScript, Java, Docker, Elasticsearch, JUnit, HIBU (Produkt der Karakun AG), Thymeleaf, OpenID Connect, Spring Security",
-              "<a href='https://covalo.com/'>covalo.com</a>"
+              "Technologien: React, Spring Boot, CSS/SASS/LESS, TypeScript, JavaScript, Java, Docker, Elasticsearch, JUnit, HIBU (Produkt der Karakun AG), Thymeleaf, OpenID Connect, Spring Security"
             ]
           }
         },
