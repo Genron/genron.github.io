@@ -18,7 +18,10 @@
               "Neben meiner Tätigkeit als Entwickler interessieren mich zunehmend Softwarearchitektur und technische Führung. Im Rahmen eines Greenfield-Projekts habe ich bereits die Gesamtarchitektur ausgearbeitet und eine kombinierte Architekt- und Projektleiterrolle übernommen.",
               "",
               "Teamarbeit und technischer Austausch sind mir wichtig. Ich engagiere mich aktiv in Entwicklerveranstaltungen und teile Wissen beispielsweise zu Architektur, Testbarkeit und eingesetzten Werkzeugen.",
-              "Neue Technologien und Entwicklungen, insbesondere im Bereich AI-assisted Software Development, beobachte ich mit grossem Interesse und setze KI bewusst als unterstützendes Werkzeug ein."
+              "Neue Technologien und Entwicklungen, insbesondere im Bereich AI-assisted Software Development, beobachte ich mit grossem Interesse und setze KI bewusst als unterstützendes Werkzeug ein.",
+              "",
+              "Dank meiner guten Auffassungsgabe kann ich komplexe Aufgaben schnell erfassen und bearbeiten. Eine gute Teamatmosphäre ist für mich ein wesentlicher Erfolgsfaktor und ermöglicht mir, mich durch Zusammenarbeit kontinuierlich weiterzuentwickeln. Merge Requests, Retrospektiven und gelegentliche Teamevents sind mir deshalb wichtig.",
+              "Bei Karakun habe ich durch die Mitarbeit an unterschiedlichen Projekten mit verschiedenen Technologiestacks in kurzer Zeit viel Erfahrung gesammelt. Dadurch bin ich flexibel gegenüber neuen Technologien und Projekten, vielseitig einsetzbar und offen für neue Herausforderungen."
             ]
           }
         },
@@ -102,7 +105,17 @@
               "- Erweiterung bestehender Datenbankstrukturen",
               "- Requirements Engineering und Zusammenarbeit mit Fachpersonen",
               "- Migrationen und Versionsupgrades",
-              "- Rolle als externer Fullstack Engineer im bankeninternen Entwicklungsteam"
+              "- Rolle als externer Fullstack Engineer im bankeninternen Entwicklungsteam",
+              "- Kundenmandat als externer Mitarbeiter"
+            ]
+          }
+        },
+        {
+          "title": "03/2019 - 01/2025",
+          "content": {
+            "title": "Fullstack Software Engineer",
+            "__html": [
+              "Karakun AG, 4051 Basel"
             ]
           }
         },
@@ -142,7 +155,7 @@
           "title": "Backend und Frameworks",
           "content": {
             "__html": [
-              "Spring, Spring Boot, Spring Integration, Hibernate 7, Spring MVC, Node.js / Express"
+              "Spring, Spring Boot, Spring Integration, Hibernate 7, Spring MVC, Node.js / Express, Grails"
             ]
           }
         },
@@ -198,7 +211,7 @@
           "title": "Build, CI und DevOps",
           "content": {
             "__html": [
-              "Jenkins, Docker, Maven, Gradle"
+              "Jenkins, Docker, Maven, Gradle, NPM"
             ]
           }
         },
@@ -211,7 +224,7 @@
           }
         },
         {
-          "title": "KI und Datenverarbeitung",
+          "title": "KI und Datenverarbeitung (Big Data)",
           "content": {
             "__html": [
               "Machine Learning, Elasticsearch, ChatGPT"
@@ -222,7 +235,7 @@
           "title": "Design und weitere Werkzeuge",
           "content": {
             "__html": [
-              "Figma, Adobe XD, Illustrator, InDesign, Photoshop, Blender, Unity, AsciiDoctor"
+              "Figma, Adobe XD, Illustrator, InDesign, Photoshop, Blender, Unity, AsciiDoctor, IntelliJ IDEA, Eclipse"
             ]
           }
         },
@@ -445,6 +458,7 @@
               "Neuentwicklung der Applikation 'Elektronische Mehrwertabgabe' im Rahmen eines Digitalisierungsprojektes des Kantons Aargau",
               "Highlights:",
               "- Selbständiges Design und Implementierung des Moduls zur Kommunikation mit einer externen Schnittstelle",
+              "- Die externe Schnittstelle trägt den Namen iGeko.",
               "- Einarbeitung in eine neue API",
               "Rolle: Unterstützung des Entwicklungsteams als Backend Engineer",
               "Technologien: React, Spring/Spring Boot, PostgreSQL, Docker, TypeScript, Java"
@@ -486,6 +500,7 @@
             "__html": [
               "Proof of Concept einer Neuentwicklung einer Applikation",
               "Es soll möglich sein, aus einer umfassenden Datenquelle medizinische Artikel schnell und effizient zu filtern. Hierzu kamen die Karakun-Software HIBU sowie eine externe API zum Einsatz",
+              "Die externe API stellte die benötigten Daten zur Verfügung.",
               "Highlights:",
               "- Arbeit mit grossen Datensätzen übers Web",
               "- Einarbeitung in eine neue API und Anbindung ebendieser",
@@ -500,6 +515,7 @@
             "title": "CVS engineering GmbH",
             "__html": [
               "Automatische Klassifikation und Extraktion von Textinhalten bei Rechnungen",
+              "Ziel war es, repetitive manuelle Arbeit zu reduzieren, indem auch Textinformationen aus Auftragsbestätigungen automatisch klassifiziert und extrahiert werden.",
               "Highlights:",
               "- Neue Skriptsprache",
               "- Regelbasierte Erkennung, Klassifikation und Extraktion von Informationen aus einem Dokument",
