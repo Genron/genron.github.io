@@ -23,24 +23,12 @@ Dieses Repository ist das öffentliche Portfolio von Marco Sanfratello. Es verwa
 
 ## Features
 
-Aktualisiere die Liste automatisch, sobald sich der Status eines Features ändert. Führe jedes Feature genau einmal im aktuellen Status.
+Die Featureliste wird in den [GitHub Issues](https://github.com/Genron/genron.github.io/issues) gepflegt.
 
-| Status | Wann er gilt |
-| --- | --- |
-| `open` | Das Feature ist offen und noch zu implementieren. |
-| `in_progress` | Das Feature ist in Bearbeitung. Gib den Implementierungsbranch an. |
-| `in_review` | Für das Feature ist ein Merge Request offen. Gib den Implementierungsbranch an. Wenn Marco das Feature zurückweist, setze es zurück auf `in_progress`. |
-| `done` | Das Feature wurde in `main` gemergt. |
-
-| Feature | Status | Branch |
-| --- | --- | --- |
-| Neue kompakte Landingpage ohne Download | `in_review` | `redesign` |
-| Kompakter CV auf Deutsch und Englisch | `in_review` | `redesign` |
-| Vollständiger CV auf Deutsch und Englisch | `in_review` | `redesign` |
-| ZIP-Download | `in_review` | `redesign` |
-| Landingpage um ein aufklappbares vollständiges Resümee erweitern | `open` | |
-| Nach Skills filtern | `open` | |
-| Dynamischer CV-Export mit gefilterten Skills | `open` | |
+1. **Planen.** Halte das gewünschte Verhalten und die Prüfkriterien im Issue fest. Kläre offene fachliche Fragen dort mit Marco. Bis zum Arbeitsbeginn gilt der Status `open`.
+2. **Umsetzen.** Erstelle bei Arbeitsbeginn einen Branch von `main` und vermerke ihn im Issue. Setze den Status auf `in_progress`.
+3. **Review.** Führe `npm run build` aus und dokumentiere die relevanten Prüfungen im Pull Request. Verknüpfe den Pull Request mit dem Issue, zum Beispiel mit `Closes #11`. Sobald der Pull Request zur Prüfung offen ist, gilt `in_review`. Wenn Marco die Umsetzung zurückweist, setze den Status zurück auf `in_progress`.
+4. **Abschliessen.** Beim Merge des Pull Requests in `main` schliesst GitHub das verknüpfte Issue automatisch. Damit gilt das Feature als `done`.
 
 ## Inhalte pflegen
 
