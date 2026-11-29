@@ -16,6 +16,7 @@
 /idea/
 /tmp/
 /work/
+/output/
 .DS_Store
 .env.local
 .env.development.local
