@@ -64,6 +64,11 @@ Bei Inhaltsänderungen die betroffenen Einträge auf `/?l=de` und `/?l=en` anseh
 2. Wenn Updates verfügbar sind, erstelle dafür einen neuen Branch von main. Aktualisiere die Abhängigkeiten und die `package-lock.json`. Passe die Versionsangaben in `package.json` an, soweit das jeweilige Update es erfordert.
 3. Prüfe die Installation, den Build und die relevanten Tests. Committe die Dependency-Updates auf dem separaten Branch, pushe ihn und eröffne auf GitHub einen Pull Request mit Ziel `main`.
 
+## Automatische Branch-Cleanup
+
+1. Prüfe nach jedem Commit auf `main`, welche lokalen Branches einen letzten Commit haben, der älter als 14 Tage ist, und keinen zugehörigen Remote-Branch haben.
+2. Liste die betroffenen Branches auf und frage Marco vor dem Löschen um Bestätigung. Lösche nur die Branches, deren Löschung Marco bestätigt hat.
+
 ## Veröffentlichung
 
 Die öffentliche Website liegt unter [genron.github.io](https://genron.github.io). [`.github/workflows/build-react-app.yml`](.github/workflows/build-react-app.yml) startet bei Pushes auf `main` und bei Pull Requests mit Ziel `main`. Der Workflow verwendet `omkartapale/react-deployment-gh-pages@v1.0.0` für Build und Deployment. Bei Änderungen am Deployment die Action-Konfiguration und die GitHub-Pages-Einstellungen des Repositories prüfen.
