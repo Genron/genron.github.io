@@ -1,7 +1,14 @@
 import React from 'react';
-import {StyleSheet, Text, View} from '@react-pdf/renderer';
+import {Link, Text, View} from '@react-pdf/renderer';
 import {Avatar} from './Avatar';
-import {Color, Font, pageInset} from './styles';
+import {headerStyles as styles} from './Header.styles';
+import {LanguageCode} from './services/language';
+import {CVContact} from './types/types';
+
+const contactLabels = {
+  de: {email: 'E-Mail', phone: 'Telefon', address: 'Anschrift'},
+  en: {email: 'Email', phone: 'Phone', address: 'Address'},
+};
 
 interface Props {
   image: string;
@@ -9,9 +16,13 @@ interface Props {
   role?: string;
   focus: string;
   introduction: string;
+  contact?: CVContact;
+  language: LanguageCode;
 }
 
-export function Header({image, title, role, focus, introduction}: Props) {
+export function Header({image, title, role, focus, introduction, contact, language}: Props) {
+  const labels = contactLabels[language];
+
   return (
     <View style={styles.header}>
       <View style={styles.text}>
@@ -19,43 +30,17 @@ export function Header({image, title, role, focus, introduction}: Props) {
         {role && <Text style={styles.role}>{role}</Text>}
         <Text style={styles.focus}>{focus}</Text>
         <Text style={styles.introduction}>{introduction}</Text>
+        {contact && (
+          <View style={styles.contact} wrap={false}>
+            <Text>
+              {labels.email}{': '}
+              <Link src={`mailto:${contact.email}`} style={styles.email}>{contact.email}</Link>
+            </Text>
+            <Text>{labels.phone}: {contact.phone} · {labels.address}: {contact.address}</Text>
+          </View>
+        )}
       </View>
       <Avatar image={image}/>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  header: {
-    backgroundColor: Color.paper,
-    padding: `45pt ${pageInset}pt 36pt`,
-    minHeight: 205,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 19,
-  },
-  text: {
-    flex: 1,
-    paddingTop: 5,
-  },
-  title: {
-    fontFamily: Font.bold,
-    fontSize: 32,
-    marginBottom: 9,
-  },
-  role: {
-    color: Color.accent,
-    fontFamily: Font.bold,
-    fontSize: 13,
-    marginBottom: 8,
-  },
-  focus: {
-    fontFamily: Font.bold,
-    fontSize: 15,
-    marginBottom: 5,
-  },
-  introduction: {
-    color: Color.muted,
-    fontSize: 11.25,
-  },
-});
