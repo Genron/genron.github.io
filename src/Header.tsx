@@ -36,7 +36,8 @@ export function Header({image, title, role, focus, introduction, contact, langua
               {labels.email}{': '}
               <Link src={`mailto:${contact.email}`} style={styles.email}>{contact.email}</Link>
             </Text>
-            <Text>{labels.phone}: {contact.phone} · {labels.address}: {contact.address}</Text>
+            <Text>{labels.phone}: {contact.phone}</Text>
+            <Text>{labels.address}: {contact.address}</Text>
           </View>
         )}
       </View>
