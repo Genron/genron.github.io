@@ -1,6 +1,11 @@
 {
   "title": "Marco Sanfratello",
   "subtitle": "Senior Software Engineer / Fullstack Software Engineer",
+  "contact": {
+    "email": "sanfratello.m@gmail.com",
+    "phone": "on request",
+    "address": "on request"
+  },
   "categories": [
     {
       "title": "Personal Details",

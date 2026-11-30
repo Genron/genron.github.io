@@ -52,7 +52,7 @@ export function MyDocument({avatar, cv, language}: DocumentProps) {
     <Document title={`${cv.title} | ${copy.document}`} author={cv.title} language={language}>
       <Page size="A4" style={styles.page}>
         <Header image={avatar} title={cv.title} role={current?.content.title}
-                focus={profile.focus} introduction={profile.introduction}/>
+                focus={profile.focus} introduction={profile.introduction} contact={cv.contact} language={language}/>
         <View style={styles.content}>
           <View style={styles.expertise}>
             <View style={styles.axis}>
