@@ -86,7 +86,7 @@ export function MyDocument({avatar, cv, language}: DocumentProps) {
             </Section>
           )}
         </View>
-        <Footer label={copy.document} language={language}/>
+        <Footer label={copy.document} language={language} contact={cv.contact}/>
       </Page>
 
       <Page size="A4" style={styles.page}>
@@ -124,7 +124,7 @@ export function MyDocument({avatar, cv, language}: DocumentProps) {
             </Section>
           )}
         </View>
-        <Footer label={copy.document} language={language}/>
+        <Footer label={copy.document} language={language} contact={cv.contact}/>
       </Page>
     </Document>
   );

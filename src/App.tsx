@@ -204,6 +204,12 @@ function App() {
             );
           })}
         </main>
+        {(cv.contact?.linkedin || cv.contact?.github) && (
+          <footer className="portfolio-footer">
+            {cv.contact.linkedin && <a href={cv.contact.linkedin}>LinkedIn</a>}
+            {cv.contact.github && <a href={cv.contact.github}>GitHub</a>}
+          </footer>
+        )}
       </div>
     </div>
   );
