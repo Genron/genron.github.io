@@ -1,16 +1,17 @@
-import {Fragment, useEffect, useRef, useState} from 'react';
+import {Fragment, MouseEvent, useEffect, useRef, useState} from 'react';
 import './App.css';
 import cvDe from './data/cv_de.json';
 import cvEn from './data/cv_en.json';
 import portrait from './data/me.jpg';
+import {PortfolioCategory, PortfolioCvEntries} from './PortfolioCategory';
 import {portfolioProfile, portfolioTechnologies} from './data/portfolioProfile';
 import {getLanguageCode, Language, LanguageCode} from './services/language';
+import {getProfessionalCv} from './services/professionalCv';
 import {downloadCV} from './services/utis';
 import {downloadDossier} from './services/dossier';
 import {CV} from './types/types';
 
 const cvByLanguage: Record<LanguageCode, CV> = {de: cvDe, en: cvEn};
-const sectionOrder = ['projects', 'career', 'learning'] as const;
 
 const copy = {
   de: {
@@ -18,10 +19,10 @@ const copy = {
     navigation: 'Seitennavigation',
     languages: 'Sprache',
     expertise: 'Expertise',
-    sections: {
-      projects: {nav: 'Projekte', title: 'Ausgewählte Projekte'},
-      career: {nav: 'Werdegang', title: 'Beruflicher Werdegang'},
-      learning: {nav: 'Weiterbildungen', title: 'Ausgewählte Weiterbildungen'},
+    navigationCategories: {
+      projects: 'Projekte',
+      career: 'Werdegang',
+      learning: 'Weiterbildungen',
     },
     downloads: 'Downloads',
     cv: 'CV Deutsch (PDF)',
@@ -36,10 +37,10 @@ const copy = {
     navigation: 'Site navigation',
     languages: 'Language',
     expertise: 'Expertise',
-    sections: {
-      projects: {nav: 'Projects', title: 'Selected Projects'},
-      career: {nav: 'Career', title: 'Career History'},
-      learning: {nav: 'Training', title: 'Selected Training'},
+    navigationCategories: {
+      projects: 'Projects',
+      career: 'Career',
+      learning: 'Training',
     },
     downloads: 'Downloads',
     cv: 'CV English (PDF)',
@@ -54,22 +55,44 @@ const copy = {
 type Download = 'cv' | 'dossier';
 const downloadCooldownMs = 500;
 
+function openCategory(hash: string) {
+  const category = document.getElementById(hash.slice(1));
+  if (category instanceof HTMLDetailsElement && category.classList.contains('portfolio-section')) {
+    category.open = true;
+    return category;
+  }
+}
+
+function openLinkedCategory(event: MouseEvent<HTMLAnchorElement>) {
+  if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    openCategory(event.currentTarget.hash);
+  }
+}
+
 function App() {
   const language = getLanguageCode();
   const cv = cvByLanguage[language];
   const text = copy[language];
   const profile = portfolioProfile[language];
+  const {categories, languages, languagesTitle} = getProfessionalCv(cv, language);
   const [downloading, setDownloading] = useState<Download | null>(null);
   const [coolingDown, setCoolingDown] = useState<Download[]>([]);
   const [downloadError, setDownloadError] = useState<string>();
   const downloadInProgress = useRef(false);
   const cooldownTimers = useRef(new Map<Download, number>()).current;
-  const role = cv.categories.find(category => category.portfolioSection === 'career')
+  const role = categories.find(category => category.id === 'career')
     ?.entries[0]?.content.title;
 
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+
+  useEffect(() => {
+    const openHashCategory = () => openCategory(window.location.hash);
+    openHashCategory()?.scrollIntoView();
+    window.addEventListener('hashchange', openHashCategory);
+    return () => window.removeEventListener('hashchange', openHashCategory);
+  }, []);
 
   useEffect(() => () => {
     cooldownTimers.forEach(timer => window.clearTimeout(timer));
@@ -108,9 +131,9 @@ function App() {
         <header className="portfolio-header">
           <a className="portfolio-brand" href="#profile">{cv.title}</a>
           <nav className="portfolio-nav" aria-label={text.navigation}>
-            <a href="#expertise">{text.expertise}</a>
-            {sectionOrder.map(section => (
-              <a key={section} href={`#${section}`}>{text.sections[section].nav}</a>
+            <a href="#expertise" onClick={openLinkedCategory}>{text.expertise}</a>
+            {Object.entries(text.navigationCategories).map(([id, label]) => (
+              <a key={id} href={`#${id}`} onClick={openLinkedCategory}>{label}</a>
             ))}
           </nav>
           <nav className="portfolio-languages" aria-label={text.languages}>
@@ -155,8 +178,7 @@ function App() {
             </div>
           </section>
 
-          <section className="portfolio-section" id="expertise">
-            <h2>{text.expertise}</h2>
+          <PortfolioCategory id="expertise" title={text.expertise}>
             <dl className="portfolio-expertise">
               <div>
                 <dt>{profile.domainLabel}</dt>
@@ -174,35 +196,18 @@ function App() {
                 </dd>
               </div>
             </dl>
-          </section>
+          </PortfolioCategory>
 
-          {sectionOrder.map(section => {
-            const category = cv.categories.find(category => category.portfolioSection === section);
-            if (!category) return null;
-
-            return (
-              <section className="portfolio-section" id={section} key={section}>
-                <h2>{text.sections[section].title}</h2>
-                <ul className="portfolio-entries">
-                  {category.entries.map(({title: period, content}) => {
-                    const entry = content.portfolio;
-                    if (!entry) return null;
-
-                    return (
-                      <li className="portfolio-entry" key={entry.title}>
-                        <h3>{entry.title}</h3>
-                        <span className="portfolio-entry-meta">{period.replace(' - ', ' – ')}</span>
-                        <p>{entry.summary}</p>
-                        {entry.technologies && (
-                          <span className="portfolio-entry-tech">{entry.technologies.join(' · ')}</span>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            );
-          })}
+          {categories.map(({id, title, entries}) => (
+            <PortfolioCategory key={id} id={id} title={title}>
+              <PortfolioCvEntries entries={entries}/>
+            </PortfolioCategory>
+          ))}
+          {languages.length > 0 && (
+            <PortfolioCategory id="languages" title={languagesTitle}>
+              <ul>{languages.map(label => <li key={label}>{label}</li>)}</ul>
+            </PortfolioCategory>
+          )}
         </main>
         {(cv.contact?.linkedin || cv.contact?.github) && (
           <footer className="portfolio-footer">

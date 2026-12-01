@@ -13,8 +13,8 @@ jest.mock('./services/utis', () => ({
 }));
 
 test.each([
-  ['', 'en', 'Application dossier (ZIP)', 'CV English (PDF)', 'Career History', 'Selected Training'],
-  ['?l=de', 'de', 'Bewerbungsdossier (ZIP)', 'CV Deutsch (PDF)', 'Beruflicher Werdegang', 'Ausgewählte Weiterbildungen'],
+  ['', 'en', 'Application dossier (ZIP)', 'CV English (PDF)', 'Career History', 'Further Education and Certifications'],
+  ['?l=de', 'de', 'Bewerbungsdossier (ZIP)', 'CV Deutsch (PDF)', 'Beruflicher Werdegang', 'Weiterbildungen und Zertifikate'],
 ])('offers the active-language CV and bilingual dossier downloads at /%s', async (
   query, language, dossierLabel, cvLabel, careerTitle, trainingTitle,
 ) => {
@@ -52,6 +52,32 @@ test.each([
   fireEvent.click(dossier);
   expect(downloadDossier).toHaveBeenLastCalledWith();
   await waitFor(() => expect(dossier).toHaveAccessibleName(dossierLabel));
+});
+
+test('opens linked categories independently, including when the same link is used again', () => {
+  window.history.replaceState(null, '', '/#career');
+  const scrollIntoView = jest.fn();
+  Element.prototype.scrollIntoView = scrollIntoView;
+  try {
+    render(<App />);
+
+    const career = screen.getByRole('heading', {name: 'Career History'}).closest('details')!;
+    const projects = screen.getByRole('heading', {name: 'Projects'}).closest('details')!;
+    expect(career).toHaveAttribute('open');
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    expect(projects).not.toHaveAttribute('open');
+
+    fireEvent.click(screen.getByRole('link', {name: 'Projects', exact: true}));
+    expect(projects).toHaveAttribute('open');
+    expect(career).toHaveAttribute('open');
+
+    career.removeAttribute('open');
+    fireEvent.click(screen.getByRole('link', {name: 'Career', exact: true}));
+    expect(career).toHaveAttribute('open');
+    expect(projects).toHaveAttribute('open');
+  } finally {
+    Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+  }
 });
 
 test.each([
