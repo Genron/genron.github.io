@@ -14,7 +14,7 @@ export function Footer({label, language, contact}: Props) {
   return (
     <View fixed style={styles.footer}>
       <View style={styles.links}>
-        <Link src={`https://genron.github.io/?l=${language}`} style={styles.link}>genron.github.io</Link>
+        <Link src={`https://genron.github.io/?l=${language}`} style={styles.link}>Website</Link>
         {contact?.linkedin && <Link src={contact.linkedin} style={styles.link}>LinkedIn</Link>}
         {contact?.github && <Link src={contact.github} style={styles.link}>GitHub</Link>}
       </View>
