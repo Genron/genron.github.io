@@ -23,8 +23,8 @@ test.each([
 
   expect(document.documentElement).toHaveAttribute('lang', language);
   expect(screen.getByRole('heading', {level: 1})).toHaveTextContent('Marco Sanfratello');
-  expect(screen.getByRole('heading', {name: careerTitle})).toBeInTheDocument();
-  expect(screen.getByRole('heading', {name: trainingTitle})).toBeInTheDocument();
+  expect(screen.getByRole('heading', {level: 2, name: careerTitle})).toBeInTheDocument();
+  expect(screen.getByRole('heading', {level: 2, name: trainingTitle})).toBeInTheDocument();
   const footer = within(screen.getByRole('contentinfo'));
   expect(footer.getByRole('link', {name: 'LinkedIn'}))
     .toHaveAttribute('href', 'https://www.linkedin.com/in/marco-sanfratello-1b7257147');
@@ -52,6 +52,28 @@ test.each([
   fireEvent.click(dossier);
   expect(downloadDossier).toHaveBeenLastCalledWith();
   await waitFor(() => expect(dossier).toHaveAccessibleName(dossierLabel));
+});
+
+test.each([
+  ['de', 'Vollständiger Lebenslauf', 'Kurzprofil', 'Beruflicher Werdegang', 'Ausbildung',
+    'Fähigkeiten', 'Weiterbildungen und Zertifikate', 'Vorträge', 'Projekte', 'Sprachen'],
+  ['en', 'Full curriculum vitae', 'Profile', 'Career History', 'Education',
+    'Skills', 'Further Education and Certifications', 'Presentations', 'Projects', 'Languages'],
+])('discloses the full CV in %s', (language, title, ...sections) => {
+  window.history.replaceState(null, '', `/?l=${language}`);
+  render(<App />);
+
+  const summary = screen.getByText(title).closest('summary')!;
+  const details = summary.closest('details')!;
+  expect(details).not.toHaveAttribute('open');
+  fireEvent.click(summary);
+  expect(details).toHaveAttribute('open');
+  expect(within(details).getAllByRole('heading', {level: 3}).map(heading => heading.textContent))
+    .toEqual(sections);
+  expect(within(details).getAllByRole('link', {name: 'WorkbenchFX'})[0])
+    .toHaveAttribute('href', 'https://github.com/dlsc-software-consulting-gmbh/WorkbenchFX');
+  fireEvent.click(summary);
+  expect(details).not.toHaveAttribute('open');
 });
 
 test.each([

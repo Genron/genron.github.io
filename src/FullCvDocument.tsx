@@ -2,19 +2,11 @@ import React from 'react';
 import {Document, Link, Page, Text, View} from '@react-pdf/renderer';
 import {Footer} from './Footer';
 import {Header} from './Header';
+import {getCvLineLink, getFullCv} from './data/fullCv';
 import {portfolioProfile} from './data/portfolioProfile';
 import {LanguageCode} from './services/language';
 import {fullCvStyles as styles} from './FullCvDocument.styles';
 import {CategoryEntry, CV} from './types/types';
-
-const fullCvCopy = {
-  de: {title: 'Vollständiger Lebenslauf', personal: 'Persönliche Daten',
-    professional: ['Fähigkeiten', 'Vorträge'], projectDetails: ['Rolle:', 'Technologien:'],
-    profile: 'Kurzprofil', languages: 'Sprachen'},
-  en: {title: 'Full curriculum vitae', personal: 'Personal Details',
-    professional: ['Skills', 'Presentations'], projectDetails: ['Role:', 'Technologies:'],
-    profile: 'Profile', languages: 'Languages'},
-};
 
 interface Props {
   avatar: string;
@@ -23,18 +15,9 @@ interface Props {
 }
 
 export function FullCvDocument({avatar, cv, language}: Props) {
-  const copy = fullCvCopy[language];
+  const {copy, categories, introduction, languages} = getFullCv(cv, language);
   const profile = portfolioProfile[language];
   const career = cv.categories.find(category => category.portfolioSection === 'career');
-  const personal = cv.categories.find(category => category.title === copy.personal);
-  const categories = cv.categories.filter(category =>
-    ['career', 'education', 'learning', 'projects'].includes(category.portfolioSection ?? '')
-    || copy.professional.includes(category.title),
-  );
-  const introduction = personal?.entries.find(entry => entry.title === copy.profile)
-    ?.content.__html.map(line => line.trim()).filter(Boolean).join(' ') || profile.introduction;
-  const languages = personal?.entries.find(entry => entry.title === copy.languages)
-    ?.content.__html.map(line => line.replace(/^- /, '').trim()).filter(Boolean) ?? [];
 
   return (
     <Document title={`${cv.title} | ${copy.title}`} author={cv.title} language={language}>
@@ -100,8 +83,8 @@ function FullCvEntry({entry: {title, content}, projectDetails}: {
         {content.title && <Text style={styles.period}>{title}</Text>}
       </View>
       {content.__html.filter(line => line.trim()).map((line, index, lines) => {
-        const link = line.match(/^<a href='(https?:\/\/[^']+)'>(.+)<\/a>$/);
-        if (link) return <Link key={index} src={link[1]} style={styles.link}>{link[2]}</Link>;
+        const link = getCvLineLink(line);
+        if (link) return <Link key={index} src={link.href} style={styles.link}>{link.label}</Link>;
         if (projectDetails && line.startsWith('- ')) {
           return (
             <View key={index} style={styles.bulletRow}>

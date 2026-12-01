@@ -1,5 +1,6 @@
 import {Fragment, useEffect, useRef, useState} from 'react';
 import './App.css';
+import {FullCvDisclosure} from './FullCvDisclosure';
 import cvDe from './data/cv_de.json';
 import cvEn from './data/cv_en.json';
 import portrait from './data/me.jpg';
@@ -203,6 +204,7 @@ function App() {
               </section>
             );
           })}
+          <FullCvDisclosure cv={cv} language={language}/>
         </main>
         {(cv.contact?.linkedin || cv.contact?.github) && (
           <footer className="portfolio-footer">
