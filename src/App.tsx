@@ -3,6 +3,7 @@ import './App.css';
 import cvDe from './data/cv_de.json';
 import cvEn from './data/cv_en.json';
 import portrait from './data/me.jpg';
+import {PortfolioCategory, PortfolioCvEntries} from './PortfolioCategory';
 import {portfolioProfile, portfolioTechnologies} from './data/portfolioProfile';
 import {getLanguageCode, Language, LanguageCode} from './services/language';
 import {downloadCV} from './services/utis';
@@ -18,6 +19,8 @@ const copy = {
     navigation: 'Seitennavigation',
     languages: 'Sprache',
     expertise: 'Expertise',
+    skillsCategory: 'Fähigkeiten',
+    categoryToggle: {expand: 'Mehr anzeigen', collapse: 'Weniger anzeigen'},
     sections: {
       projects: {nav: 'Projekte', title: 'Ausgewählte Projekte'},
       career: {nav: 'Werdegang', title: 'Beruflicher Werdegang'},
@@ -36,6 +39,8 @@ const copy = {
     navigation: 'Site navigation',
     languages: 'Language',
     expertise: 'Expertise',
+    skillsCategory: 'Skills',
+    categoryToggle: {expand: 'Show more', collapse: 'Show less'},
     sections: {
       projects: {nav: 'Projects', title: 'Selected Projects'},
       career: {nav: 'Career', title: 'Career History'},
@@ -66,6 +71,7 @@ function App() {
   const cooldownTimers = useRef(new Map<Download, number>()).current;
   const role = cv.categories.find(category => category.portfolioSection === 'career')
     ?.entries[0]?.content.title;
+  const skills = cv.categories.find(category => category.title === text.skillsCategory)?.entries;
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -155,8 +161,7 @@ function App() {
             </div>
           </section>
 
-          <section className="portfolio-section" id="expertise">
-            <h2>{text.expertise}</h2>
+          <PortfolioCategory id="expertise" title={text.expertise} labels={text.categoryToggle} preview={
             <dl className="portfolio-expertise">
               <div>
                 <dt>{profile.domainLabel}</dt>
@@ -174,15 +179,17 @@ function App() {
                 </dd>
               </div>
             </dl>
-          </section>
+          }>
+            {skills?.length ? <PortfolioCvEntries entries={skills}/> : null}
+          </PortfolioCategory>
 
           {sectionOrder.map(section => {
             const category = cv.categories.find(category => category.portfolioSection === section);
             if (!category) return null;
 
             return (
-              <section className="portfolio-section" id={section} key={section}>
-                <h2>{text.sections[section].title}</h2>
+              <PortfolioCategory id={section} key={section} title={text.sections[section].title}
+                                 labels={text.categoryToggle} preview={
                 <ul className="portfolio-entries">
                   {category.entries.map(({title: period, content}) => {
                     const entry = content.portfolio;
@@ -200,7 +207,9 @@ function App() {
                     );
                   })}
                 </ul>
-              </section>
+              }>
+                {category.entries.length > 0 && <PortfolioCvEntries entries={category.entries}/>}
+              </PortfolioCategory>
             );
           })}
         </main>
