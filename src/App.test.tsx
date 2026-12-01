@@ -1,8 +1,11 @@
 import React from 'react';
 import {act, fireEvent, render, screen, waitFor, within} from '@testing-library/react';
 import App from './App';
+import cvDe from './data/cv_de.json';
+import cvEn from './data/cv_en.json';
 import {downloadDossier} from './services/dossier';
 import {downloadCV} from './services/utis';
+import {CategoryEntry} from './types/types';
 
 jest.mock('./services/dossier', () => ({
   downloadDossier: jest.fn().mockResolvedValue(undefined),
@@ -13,8 +16,8 @@ jest.mock('./services/utis', () => ({
 }));
 
 test.each([
-  ['', 'en', 'Application dossier (ZIP)', 'CV English (PDF)', 'Career History', 'Further Education and Certifications'],
-  ['?l=de', 'de', 'Bewerbungsdossier (ZIP)', 'CV Deutsch (PDF)', 'Beruflicher Werdegang', 'Weiterbildungen und Zertifikate'],
+  ['', 'en', 'Application dossier (ZIP)', 'CV English (PDF)', 'Career History', 'Selected Training'],
+  ['?l=de', 'de', 'Bewerbungsdossier (ZIP)', 'CV Deutsch (PDF)', 'Beruflicher Werdegang', 'Ausgewählte Weiterbildungen'],
 ])('offers the active-language CV and bilingual dossier downloads at /%s', async (
   query, language, dossierLabel, cvLabel, careerTitle, trainingTitle,
 ) => {
@@ -33,8 +36,10 @@ test.each([
   expect(screen.getByRole('link', {name: language === 'de' ? 'English' : 'Deutsch'}))
     .toHaveAttribute('href', language === 'de' ? '?l=en' : '?l=de');
 
-  const [dossier, cv] = screen.getAllByRole('button');
-  expect(screen.getAllByRole('button')).toHaveLength(2);
+  const downloadButtons = within(screen.getByRole('group', {name: 'Downloads'}));
+  expect(downloadButtons.getAllByRole('button')).toHaveLength(2);
+  const dossier = downloadButtons.getByRole('button', {name: dossierLabel});
+  const cv = downloadButtons.getByRole('button', {name: cvLabel});
   expect(dossier).toHaveAccessibleName(dossierLabel);
   expect(dossier).toHaveClass('portfolio-download-primary');
   expect(dossier).toBeEnabled();
@@ -54,30 +59,49 @@ test.each([
   await waitFor(() => expect(dossier).toHaveAccessibleName(dossierLabel));
 });
 
-test('opens linked categories independently, including when the same link is used again', () => {
-  window.history.replaceState(null, '', '/#career');
-  const scrollIntoView = jest.fn();
-  Element.prototype.scrollIntoView = scrollIntoView;
-  try {
-    render(<App />);
+test.each([
+  ['de', cvDe, 'Fähigkeiten'],
+  ['en', cvEn, 'Skills'],
+] as const)('shows the original selection and expands each category independently in %s', (
+  language, cv, skillsTitle,
+) => {
+  window.history.replaceState(null, '', `/?l=${language}`);
+  render(<App />);
 
-    const career = screen.getByRole('heading', {name: 'Career History'}).closest('details')!;
-    const projects = screen.getByRole('heading', {name: 'Projects'}).closest('details')!;
-    expect(career).toHaveAttribute('open');
-    expect(scrollIntoView).toHaveBeenCalledTimes(1);
-    expect(projects).not.toHaveAttribute('open');
+  const section = (id: string) => within(document.getElementById(id)!);
+  const projects = section('projects');
+  const projectsToggle = projects.getByRole('button');
+  const projectEntries: CategoryEntry[] =
+    cv.categories.find(category => category.portfolioSection === 'projects')!.entries;
+  const projectPreviews = projectEntries.flatMap(({content}) => content.portfolio ? [content.portfolio.title] : []);
+  expect(projects.getAllByRole('heading', {level: 3}).map(heading => heading.textContent)).toEqual(projectPreviews);
+  expect(projectsToggle).toHaveAttribute('aria-expanded', 'false');
 
-    fireEvent.click(screen.getByRole('link', {name: 'Projects', exact: true}));
-    expect(projects).toHaveAttribute('open');
-    expect(career).toHaveAttribute('open');
+  fireEvent.click(projectsToggle);
+  expect(projectsToggle).toHaveAttribute('aria-expanded', 'true');
+  expect(projects.getAllByRole('heading', {level: 3}).map(heading => heading.textContent)).toEqual(
+    projectEntries.map(entry => entry.content.title ?? entry.title),
+  );
+  expect(projects.getAllByRole('link', {name: 'WorkbenchFX'})[0]).toHaveAttribute('href', expect.stringContaining('https://'));
 
-    career.removeAttribute('open');
-    fireEvent.click(screen.getByRole('link', {name: 'Career', exact: true}));
-    expect(career).toHaveAttribute('open');
-    expect(projects).toHaveAttribute('open');
-  } finally {
-    Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+  const expertise = section('expertise');
+  const skills = cv.categories.find(category => category.title === skillsTitle)!.entries;
+  expect(expertise.getAllByRole('definition')).toHaveLength(2);
+  const expertiseToggle = expertise.getByRole('button');
+  fireEvent.click(expertiseToggle);
+  expect(expertise.getAllByRole('heading', {level: 3})).toHaveLength(skills.length);
+
+  for (const id of ['career', 'learning']) {
+    const category = section(id);
+    const count = cv.categories.find(entry => entry.portfolioSection === id)!.entries.length;
+    fireEvent.click(category.getByRole('button'));
+    expect(category.getAllByRole('heading', {level: 3})).toHaveLength(count);
   }
+
+  fireEvent.click(projectsToggle);
+  expect(projectsToggle).toHaveAttribute('aria-expanded', 'false');
+  expect(projects.getAllByRole('heading', {level: 3}).map(heading => heading.textContent)).toEqual(projectPreviews);
+  expect(expertiseToggle).toHaveAttribute('aria-expanded', 'true');
 });
 
 test.each([

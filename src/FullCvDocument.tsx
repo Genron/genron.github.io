@@ -4,13 +4,16 @@ import {Footer} from './Footer';
 import {Header} from './Header';
 import {portfolioProfile} from './data/portfolioProfile';
 import {LanguageCode} from './services/language';
-import {cvLinkPattern, getProfessionalCv} from './services/professionalCv';
 import {fullCvStyles as styles} from './FullCvDocument.styles';
 import {CategoryEntry, CV} from './types/types';
 
 const fullCvCopy = {
-  de: {title: 'Vollständiger Lebenslauf', projectDetails: ['Rolle:', 'Technologien:']},
-  en: {title: 'Full curriculum vitae', projectDetails: ['Role:', 'Technologies:']},
+  de: {title: 'Vollständiger Lebenslauf', personal: 'Persönliche Daten',
+    professional: ['Fähigkeiten', 'Vorträge'], projectDetails: ['Rolle:', 'Technologien:'],
+    profile: 'Kurzprofil', languages: 'Sprachen'},
+  en: {title: 'Full curriculum vitae', personal: 'Personal Details',
+    professional: ['Skills', 'Presentations'], projectDetails: ['Role:', 'Technologies:'],
+    profile: 'Profile', languages: 'Languages'},
 };
 
 interface Props {
@@ -22,15 +25,22 @@ interface Props {
 export function FullCvDocument({avatar, cv, language}: Props) {
   const copy = fullCvCopy[language];
   const profile = portfolioProfile[language];
-  const {categories, introduction, languages, languagesTitle} = getProfessionalCv(cv, language);
-  const career = categories.find(category => category.id === 'career');
+  const career = cv.categories.find(category => category.portfolioSection === 'career');
+  const personal = cv.categories.find(category => category.title === copy.personal);
+  const categories = cv.categories.filter(category =>
+    ['career', 'education', 'learning', 'projects'].includes(category.portfolioSection ?? '')
+    || copy.professional.includes(category.title),
+  );
+  const introduction = personal?.entries.find(entry => entry.title === copy.profile)
+    ?.content.__html.map(line => line.trim()).filter(Boolean).join(' ') || profile.introduction;
+  const languages = personal?.entries.find(entry => entry.title === copy.languages)
+    ?.content.__html.map(line => line.replace(/^- /, '').trim()).filter(Boolean) ?? [];
 
   return (
     <Document title={`${cv.title} | ${copy.title}`} author={cv.title} language={language}>
       <Page size="A4" style={styles.page}>
         <Header image={avatar} title={cv.title} role={career?.entries[0]?.content.title}
-                focus={profile.focus} introduction={introduction || profile.introduction}
-                contact={cv.contact} language={language}/>
+                focus={profile.focus} introduction={introduction} contact={cv.contact} language={language}/>
         <View style={styles.content}>
           {categories.map(category => (
             <FullCvSection key={category.title} title={category.title} entries={category.entries}
@@ -38,7 +48,7 @@ export function FullCvDocument({avatar, cv, language}: Props) {
           ))}
           {languages.length > 0 && (
             <View wrap={false} style={styles.section}>
-              <FullCvSectionHeading title={languagesTitle}/>
+              <FullCvSectionHeading title={copy.languages}/>
               <Text style={styles.body}>{languages.join(' · ')}</Text>
             </View>
           )}
@@ -54,6 +64,8 @@ function FullCvSection({title, entries, projectDetails}: {
   entries: CategoryEntry[];
   projectDetails?: string[];
 }) {
+  if (!entries.length) return null;
+
   return (
     <>
       {/* Keep a repeated heading off the previous page when its first entry needs to wrap. */}
@@ -88,7 +100,7 @@ function FullCvEntry({entry: {title, content}, projectDetails}: {
         {content.title && <Text style={styles.period}>{title}</Text>}
       </View>
       {content.__html.filter(line => line.trim()).map((line, index, lines) => {
-        const link = line.match(cvLinkPattern);
+        const link = line.match(/^<a href='(https?:\/\/[^']+)'>(.+)<\/a>$/);
         if (link) return <Link key={index} src={link[1]} style={styles.link}>{link[2]}</Link>;
         if (projectDetails && line.startsWith('- ')) {
           return (
