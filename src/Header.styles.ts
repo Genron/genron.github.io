@@ -40,7 +40,7 @@ export const headerStyles = StyleSheet.create({
     gap: 3,
     marginTop: 8,
   },
-  contactLink: {
+  email: {
     color: Color.accent,
   },
 });

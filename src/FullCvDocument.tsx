@@ -53,7 +53,7 @@ export function FullCvDocument({avatar, cv, language}: Props) {
             </View>
           )}
         </View>
-        <Footer label={copy.title} language={language}/>
+        <Footer label={copy.title} language={language} contact={cv.contact}/>
       </Page>
     </Document>
   );

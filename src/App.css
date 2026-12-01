@@ -119,7 +119,15 @@
   color: var(--muted);
 }
 
-.portfolio-profile-link {
+.portfolio-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.75rem;
+}
+
+.portfolio-footer a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;

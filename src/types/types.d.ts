@@ -10,6 +10,7 @@ export interface CVContact {
   phone: string;
   address: string;
   linkedin?: string;
+  github?: string;
 }
 
 export interface Category {
