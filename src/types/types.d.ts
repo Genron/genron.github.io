@@ -9,6 +9,7 @@ export interface CVContact {
   email: string;
   phone: string;
   address: string;
+  linkedin?: string;
 }
 
 export interface Category {

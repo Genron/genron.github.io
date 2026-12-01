@@ -34,10 +34,13 @@ export function Header({image, title, role, focus, introduction, contact, langua
           <View style={styles.contact} wrap={false}>
             <Text>
               {labels.email}{': '}
-              <Link src={`mailto:${contact.email}`} style={styles.email}>{contact.email}</Link>
+              <Link src={`mailto:${contact.email}`} style={styles.contactLink}>{contact.email}</Link>
             </Text>
             <Text>{labels.phone}: {contact.phone}</Text>
             <Text>{labels.address}: {contact.address}</Text>
+            {contact.linkedin && (
+              <Text><Link src={contact.linkedin} style={styles.contactLink}>LinkedIn</Link></Text>
+            )}
           </View>
         )}
       </View>

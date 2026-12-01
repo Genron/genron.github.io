@@ -25,6 +25,8 @@ test.each([
   expect(screen.getByRole('heading', {level: 1})).toHaveTextContent('Marco Sanfratello');
   expect(screen.getByRole('heading', {name: careerTitle})).toBeInTheDocument();
   expect(screen.getByRole('heading', {name: trainingTitle})).toBeInTheDocument();
+  expect(screen.getByRole('link', {name: 'LinkedIn'}))
+    .toHaveAttribute('href', 'https://www.linkedin.com/in/marco-sanfratello-1b7257147');
   expect(screen.getByRole('link', {name: language === 'de' ? 'English' : 'Deutsch'}))
     .toHaveAttribute('href', language === 'de' ? '?l=en' : '?l=de');
 

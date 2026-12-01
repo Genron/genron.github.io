@@ -136,6 +136,9 @@ function App() {
               <p className="portfolio-role">{role}</p>
               <p className="portfolio-focus">{profile.focus}</p>
               <p className="portfolio-summary">{profile.introduction}</p>
+              {cv.contact?.linkedin && (
+                <a className="portfolio-profile-link" href={cv.contact.linkedin}>LinkedIn</a>
+              )}
             </div>
             <img className="portfolio-portrait" src={portrait} alt={text.portrait}/>
             <div className="portfolio-downloads" aria-label={text.downloads} role="group">

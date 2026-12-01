@@ -119,6 +119,15 @@
   color: var(--muted);
 }
 
+.portfolio-profile-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
 .portfolio-portrait {
   grid-area: portrait;
   width: 100%;
