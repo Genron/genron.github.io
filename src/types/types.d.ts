@@ -1,7 +1,16 @@
 export interface CV {
   title: string;
   subtitle: string;
+  contact?: CVContact;
   categories: Category[];
+}
+
+export interface CVContact {
+  email: string;
+  phone: string;
+  address: string;
+  linkedin?: string;
+  github?: string;
 }
 
 export interface Category {

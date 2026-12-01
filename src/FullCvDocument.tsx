@@ -40,7 +40,7 @@ export function FullCvDocument({avatar, cv, language}: Props) {
     <Document title={`${cv.title} | ${copy.title}`} author={cv.title} language={language}>
       <Page size="A4" style={styles.page}>
         <Header image={avatar} title={cv.title} role={career?.entries[0]?.content.title}
-                focus={profile.focus} introduction={introduction}/>
+                focus={profile.focus} introduction={introduction} contact={cv.contact} language={language}/>
         <View style={styles.content}>
           {categories.map(category => (
             <FullCvSection key={category.title} title={category.title} entries={category.entries}
@@ -53,7 +53,7 @@ export function FullCvDocument({avatar, cv, language}: Props) {
             </View>
           )}
         </View>
-        <Footer label={copy.title} language={language}/>
+        <Footer label={copy.title} language={language} contact={cv.contact}/>
       </Page>
     </Document>
   );

@@ -26,9 +26,9 @@ Dieses Repository ist das öffentliche Portfolio von Marco Sanfratello. Es verwa
 Die Featureliste wird in den [GitHub Issues](https://github.com/Genron/genron.github.io/issues) gepflegt.
 
 1. **Planen.** Halte das gewünschte Verhalten und die Prüfkriterien im Issue fest. Kläre offene fachliche Fragen dort mit Marco. Bis zum Arbeitsbeginn gilt der Status `open`.
-2. **Umsetzen.** Erstelle bei Arbeitsbeginn einen Branch von `main` und vermerke ihn im Issue. Setze den Status auf `in_progress`.
+2. **Umsetzen.** Wechsle zu Beginn jedes neuen Tickets auf `main` und aktualisiere ihn mit `git pull`. Erstelle vom aktualisierten `main` einen Feature-Branch mit der Ticketnummer im Namen, zum Beispiel `codex/13-debounce-downloads`. Vermerke den Branch im Issue, setze den Status auf `in_progress` und setze das Ticket auf diesem Branch um.
 3. **Review.** Führe `npm run build` aus und dokumentiere die relevanten Prüfungen im Pull Request. Verknüpfe den Pull Request mit dem Issue, zum Beispiel mit `Closes #11`. Sobald der Pull Request zur Prüfung offen ist, gilt `in_review`. Wenn Marco die Umsetzung zurückweist, setze den Status zurück auf `in_progress`.
-4. **Abschliessen.** Beim Merge des Pull Requests in `main` schliesst GitHub das verknüpfte Issue automatisch. Damit gilt das Feature als `done`.
+4. **Abschliessen.** Beim Merge des Pull Requests in `main` schliesst GitHub das verknüpfte Issue automatisch. Damit gilt das Feature als `done`. Lösche nach dem bestätigten Merge den Remote-Feature-Branch, falls er noch vorhanden ist. Wechsle zurück auf `main` und lösche den lokalen Feature-Branch.
 
 ## Inhalte pflegen
 
